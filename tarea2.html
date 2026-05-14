@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lenguajes de Diseño y Programación – Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #08080f;
+      --surface: #10101c;
+      --surface2: #16162a;
+      --accent: #a78bfa;
+      --accent2: #7c3aed;
+      --accent3: #c4b5fd;
+      --orange: #fb923c;
+      --cyan: #22d3ee;
+      --pink: #f472b6;
+      --yellow: #facc15;
+      --green: #4ade80;
+      --white: #ffffff;
+      --muted: rgba(255,255,255,.55);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      min-height: 100vh;
+    }
+
+    /* ── BOTÓN REGRESAR ── */
+    .btn-back {
+      position: fixed; top: 22px; left: 22px; z-index: 200;
+      display: flex; align-items: center; gap: 8px;
+      text-decoration: none; color: var(--accent);
+      font-size: .85rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      background: rgba(8,8,15,.8); border: 1px solid rgba(167,139,250,.3);
+      padding: 10px 18px; border-radius: 50px;
+      backdrop-filter: blur(12px); transition: all .3s ease;
+    }
+    .btn-back:hover {
+      background: rgba(167,139,250,.15); border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(167,139,250,.3); transform: translateX(-3px);
+    }
+    .btn-back svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding: 80px 24px 60px; text-align: center;
+      background: linear-gradient(145deg, #04040c 0%, #080818 40%, #0f0a1f 70%, #1a0533 100%);
+    }
+    /* partículas de fondo */
+    .hero-particles {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        radial-gradient(1px 1px at 20% 30%, rgba(167,139,250,.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 80% 20%, rgba(34,211,238,.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 50% 80%, rgba(244,114,182,.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 30% 70%, rgba(250,204,21,.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 70% 60%, rgba(74,222,128,.4) 0%, transparent 100%);
+      background-size: 300px 300px, 400px 400px, 350px 350px, 280px 280px, 320px 320px;
+    }
+    .hero-glow {
+      position: absolute; width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,58,237,.18) 0%, transparent 65%);
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    /* código flotante de fondo */
+    .hero-code-bg {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden; opacity: .06;
+      font-family: 'Fira Code', monospace; font-size: .75rem; color: var(--accent3);
+      padding: 20px; line-height: 1.8; white-space: pre; letter-spacing: .05em;
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 760px; }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: .75rem; font-weight: 600; letter-spacing: .35em; text-transform: uppercase;
+      color: var(--accent); border: 1px solid rgba(167,139,250,.25);
+      padding: 6px 18px; border-radius: 50px; margin-bottom: 28px;
+      background: rgba(167,139,250,.07);
+    }
+    .hero-eyebrow span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; animation: blink 1.4s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1}50%{opacity:.15} }
+
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 6vw, 4.2rem); font-weight: 900; line-height: 1.1;
+      color: var(--white);
+      text-shadow: 0 0 40px rgba(167,139,250,.5), 0 0 80px rgba(124,58,237,.25);
+      margin-bottom: 20px;
+    }
+    .hero-title span { color: var(--accent); }
+
+    .hero-sub {
+      font-size: clamp(.95rem, 2.5vw, 1.2rem); font-weight: 400; letter-spacing: .1em;
+      color: var(--accent3); margin-bottom: 36px; line-height: 1.6;
+    }
+
+    /* pills de lenguajes */
+    .lang-pills {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 40px;
+    }
+    .pill {
+      font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 50px; border: 1px solid;
+    }
+    .pill-purple { color: #a78bfa; border-color: rgba(167,139,250,.4); background: rgba(167,139,250,.08); }
+    .pill-cyan   { color: #22d3ee; border-color: rgba(34,211,238,.4);  background: rgba(34,211,238,.08); }
+    .pill-orange { color: #fb923c; border-color: rgba(251,146,60,.4);  background: rgba(251,146,60,.08); }
+    .pill-pink   { color: #f472b6; border-color: rgba(244,114,182,.4); background: rgba(244,114,182,.08); }
+    .pill-yellow { color: #facc15; border-color: rgba(250,204,21,.4);  background: rgba(250,204,21,.08); }
+    .pill-green  { color: #4ade80; border-color: rgba(74,222,128,.4);  background: rgba(74,222,128,.08); }
+
+    /* nav índice */
+    .hero-nav { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .hero-nav a {
+      text-decoration: none; color: rgba(255,255,255,.6);
+      font-size: .82rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      padding: 8px 18px; border-radius: 6px; border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.04); transition: all .25s;
+    }
+    .hero-nav a:hover { color: var(--white); border-color: var(--accent); background: rgba(167,139,250,.1); }
+
+    /* ── CONTENIDO ── */
+    .content { max-width: 960px; margin: 0 auto; padding: 70px 28px 80px; }
+
+    /* separador de sección */
+    .section-sep {
+      display: flex; align-items: center; gap: 16px; margin-bottom: 40px; margin-top: 70px;
+    }
+    .section-sep:first-child { margin-top: 0; }
+    .sep-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+    }
+    .sep-text h2 {
+      font-family: 'Orbitron', sans-serif; font-size: 1.2rem; font-weight: 700; line-height: 1.2;
+    }
+    .sep-text p { font-size: .88rem; color: var(--muted); letter-spacing: .06em; margin-top: 3px; }
+    .sep-line { flex: 1; height: 1px; }
+
+    /* tarjeta de lenguaje */
+    .lang-card {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 16px; overflow: hidden;
+      margin-bottom: 32px;
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .lang-card:hover { border-color: rgba(255,255,255,.18); box-shadow: 0 8px 40px rgba(0,0,0,.4); }
+
+    .lang-header {
+      display: flex; align-items: center; gap: 18px;
+      padding: 22px 24px 18px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .lang-logo {
+      width: 52px; height: 52px; border-radius: 12px;
+      object-fit: contain; background: rgba(255,255,255,.05);
+      padding: 6px; flex-shrink: 0;
+    }
+    .lang-logo-placeholder {
+      width: 52px; height: 52px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; flex-shrink: 0;
+    }
+    .lang-info { flex: 1; }
+    .lang-name {
+      font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 700; line-height: 1;
+      margin-bottom: 5px;
+    }
+    .lang-meta { font-size: .8rem; color: var(--muted); letter-spacing: .08em; }
+    .lang-badge {
+      font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 50px; border: 1px solid; align-self: flex-start;
+    }
+
+    .lang-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+    @media (max-width: 680px) { .lang-body { grid-template-columns: 1fr; } }
+
+    .lang-desc {
+      padding: 20px 24px;
+      border-right: 1px solid rgba(255,255,255,.05);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    @media (max-width: 680px) { .lang-desc { border-right: none; border-bottom: 1px solid rgba(255,255,255,.05); } }
+
+    .lang-desc p { font-size: .97rem; color: rgba(255,255,255,.75); line-height: 1.7; }
+
+    .lang-uses { display: flex; flex-wrap: wrap; gap: 6px; }
+    .use-tag {
+      font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 4px; background: rgba(255,255,255,.07); color: rgba(255,255,255,.6);
+    }
+
+    /* bloque de código */
+    .lang-code { padding: 20px 24px; }
+    .code-label {
+      font-size: .68rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .code-label::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+    pre {
+      font-family: 'Fira Code', monospace;
+      font-size: .78rem; line-height: 1.7;
+      background: rgba(0,0,0,.45);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 10px;
+      padding: 16px 18px;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* colores de sintaxis por lenguaje */
+    .kw  { color: #c792ea; font-weight: 500; }   /* keywords */
+    .fn  { color: #82aaff; }                       /* funciones */
+    .st  { color: #c3e88d; }                       /* strings */
+    .cm  { color: #546e7a; font-style: italic; }  /* comentarios */
+    .nm  { color: #f78c6c; }                       /* números */
+    .tg  { color: #f07178; }                       /* tags HTML */
+    .at  { color: #ffcb6b; }                       /* atributos */
+    .vl  { color: #89ddff; }                       /* valores */
+    .op  { color: #89ddff; }                       /* operadores */
+    .cl  { color: #ffcb6b; }                       /* clases/selectores CSS */
+    .pr  { color: #c792ea; }                       /* propiedades CSS */
+
+
+
+    /* ── FOOTER ── */
+    footer {
+      background: linear-gradient(180deg, #04040c 0%, #020208 100%);
+      border-top: 1px solid rgba(167,139,250,.1);
+      padding: 36px 28px 24px; text-align: center;
+    }
+    .footer-inner { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .footer-school {
+      font-family: 'Orbitron', sans-serif; font-size: .75rem; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase; color: var(--accent);
+    }
+    .footer-specialty { font-size: .9rem; font-weight: 600; letter-spacing: .12em; color: var(--accent3); }
+    .footer-author { font-size: .83rem; color: rgba(196,181,253,.45); letter-spacing: .1em; margin-top: 4px; }
+    .footer-line { width: 50px; height: 1px; background: rgba(167,139,250,.2); margin: 8px auto 0; }
+  </style>
+</head>
+<body>
+
+  <!-- BOTÓN REGRESAR -->
+  <a href="index.html" class="btn-back">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    Regresar
+  </a>
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero">
+    <div class="hero-particles"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-code-bg">const web = new World();
+&lt;html&gt; .container { display: grid; }
+def train(model): return model.fit()
+public class App { int main() }
+SELECT * FROM knowledge WHERE topic='code';
+@import url('styles.css'); $primary: #7c3aed;</div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span></span>
+        Cultura Digital 2 — Unidad 2
+      </div>
+
+      <h1 class="hero-title">Lenguajes de<br><span>Diseño y Programación</span></h1>
+
+      <p class="hero-sub">Explora los principales lenguajes que dan vida a la web, las aplicaciones de escritorio y el diseño digital moderno.</p>
+
+      <div class="lang-pills">
+        <span class="pill pill-orange">HTML</span>
+        <span class="pill pill-cyan">CSS</span>
+        <span class="pill pill-yellow">JavaScript</span>
+        <span class="pill pill-purple">Python</span>
+        <span class="pill pill-cyan">Java</span>
+        <span class="pill pill-pink">C#</span>
+        <span class="pill pill-green">SQL</span>
+        <span class="pill pill-purple">Figma / CSS Grid</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════ CONTENIDO ══════════ -->
+  <div class="content">
+
+    <!-- ════ SECCIÓN 1: DESARROLLO WEB ════ -->
+
+
+    <!-- HTML -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo-placeholder" style="background:rgba(228,77,38,.15);border:1px solid rgba(228,77,38,.3)">
+          <svg viewBox="0 0 32 32" width="38" height="38"><path d="M5 3l2.1 23.4L16 29l8.9-2.6L27 3z" fill="#e34f26"/><path d="M16 27.1V5.3H25l-1.7 19.1z" fill="#ef652a"/><path d="M10.4 10.6h5.6v3.2H7.6l-.4-4.1H16v-3H7l.4 3.9H10.4zm.3 5.5h5.3v3.2H14l-.2 2.3-2.8.8-.2-2.3H10l.2 2.3 5.8 1.6 5.8-1.6.7-8H10.4l-.2-1.3H22l-.2 2.6H10.9l.2 2z" fill="#fff"/></svg>
+        </div>
+        <div class="lang-info">
+          <div class="lang-name" style="color:#fb923c">HTML5</div>
+          <div class="lang-meta">HyperText Markup Language · 1993 — Tim Berners-Lee</div>
+        </div>
+        <span class="lang-badge" style="color:#fb923c;border-color:rgba(251,146,60,.4);background:rgba(251,146,60,.08)">Estructura</span>
+      </div>
+      <div class="lang-body">
+        <div class="lang-desc">
+          <p>HTML es el lenguaje de marcado estándar para crear páginas web. Define la <strong style="color:#fb923c">estructura y el contenido</strong> de un documento: encabezados, párrafos, imágenes, enlaces, formularios y más. No es un lenguaje de programación, sino de marcado semántico.</p>
+          <div class="lang-uses">
+            <span class="use-tag">Páginas web</span>
+            <span class="use-tag">Emails HTML</span>
+            <span class="use-tag">Apps híbridas</span>
+            <span class="use-tag">Documentación</span>
+          </div>
+        </div>
+        <div class="lang-code">
+          <div class="code-label" style="color:#fb923c">Sintaxis HTML</div>
+          <pre><span class="cm">&lt;!-- Estructura básica HTML5 --&gt;</span>
+<span class="tg">&lt;!DOCTYPE html&gt;</span>
+<span class="tg">&lt;html</span> <span class="at">lang=</span><span class="st">"es"</span><span class="tg">&gt;</span>
+  <span class="tg">&lt;head&gt;</span>
+    <span class="tg">&lt;title&gt;</span>Mi página<span class="tg">&lt;/title&gt;</span>
+  <span class="tg">&lt;/head&gt;</span>
+  <span class="tg">&lt;body&gt;</span>
+    <span class="tg">&lt;h1&gt;</span>Hola Mundo<span class="tg">&lt;/h1&gt;</span>
+    <span class="tg">&lt;p&gt;</span>Este es un párrafo.<span class="tg">&lt;/p&gt;</span>
+    <span class="tg">&lt;a</span> <span class="at">href=</span><span class="st">"#"</span><span class="tg">&gt;</span>Enlace<span class="tg">&lt;/a&gt;</span>
+  <span class="tg">&lt;/body&gt;</span>
+<span class="tg">&lt;/html&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- CSS -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo-placeholder" style="background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3)">
+          <svg viewBox="0 0 32 32" width="38" height="38"><path d="M5 3l2.1 23.4L16 29l8.9-2.6L27 3z" fill="#1572b6"/><path d="M16 27.1V5.3H25l-1.7 19.1z" fill="#33a9dc"/><path d="M21.9 10.6H10.1l.4 3.2h11l-.3 3.8-5.2 1.4-5.2-1.4-.3-3.8H7.2l.6 7.2 8.2 2.3 8.2-2.3.6-7.2-.4-3.2zm.7-6.6H9.4l.4 3.2h12.4z" fill="#fff"/></svg>
+        </div>
+        <div class="lang-info">
+          <div class="lang-name" style="color:#22d3ee">CSS3</div>
+          <div class="lang-meta">Cascading Style Sheets · 1996 — W3C</div>
+        </div>
+        <span class="lang-badge" style="color:#22d3ee;border-color:rgba(34,211,238,.4);background:rgba(34,211,238,.08)">Estilos</span>
+      </div>
+      <div class="lang-body">
+        <div class="lang-desc">
+          <p>CSS controla la <strong style="color:#22d3ee">presentación visual</strong> de los documentos HTML: colores, tipografías, espaciado, animaciones y la disposición de los elementos en pantalla. Con CSS moderno (Grid y Flexbox) se construyen layouts complejos y responsivos.</p>
+          <div class="lang-uses">
+            <span class="use-tag">Estilos visuales</span>
+            <span class="use-tag">Animaciones</span>
+            <span class="use-tag">Diseño responsivo</span>
+            <span class="use-tag">Temas</span>
+          </div>
+        </div>
+        <div class="lang-code">
+          <div class="code-label" style="color:#22d3ee">Sintaxis CSS</div>
+          <pre><span class="cm">/* Variables y estilos base */</span>
+<span class="cl">:root</span> {
+  <span class="pr">--primario</span>: <span class="vl">#7c3aed</span>;
+  <span class="pr">--fondo</span>: <span class="vl">#0a0a0f</span>;
+}
+
+<span class="cl">.tarjeta</span> {
+  <span class="pr">display</span>: <span class="vl">flex</span>;
+  <span class="pr">padding</span>: <span class="vl">20px</span>;
+  <span class="pr">border-radius</span>: <span class="vl">12px</span>;
+  <span class="pr">background</span>: <span class="vl">var(--primario)</span>;
+  <span class="pr">transition</span>: <span class="vl">all .3s ease</span>;
+}</pre>
+        </div>
+      </div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo-placeholder" style="background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.3)">
+          <svg viewBox="0 0 32 32" width="38" height="38"><rect width="32" height="32" rx="4" fill="#f7df1e"/><path d="M20.8 22.4c.5.8 1.1 1.4 2.2 1.4 1 0 1.6-.5 1.6-1.1 0-.8-.6-1.1-1.7-1.5l-.6-.3c-1.7-.7-2.8-1.6-2.8-3.5 0-1.7 1.3-3 3.4-3 1.5 0 2.5.5 3.3 1.8l-1.8 1.1c-.4-.7-.8-1-1.5-1-.7 0-1.1.4-1.1 1 0 .7.4 1 1.5 1.4l.6.3c2 .9 3.1 1.7 3.1 3.7 0 2.1-1.7 3.2-3.9 3.2-2.2 0-3.6-1-4.3-2.4l1.9-1.1zm-9.3.2c.3.6.6 1.1 1.3 1.1.7 0 1.1-.3 1.1-1.3v-7.1h2.3v7.2c0 2.1-1.2 3.1-3 3.1-1.6 0-2.5-.8-3-1.8l1.3-1.2z"/></svg>
+        </div>
+        <div class="lang-info">
+          <div class="lang-name" style="color:#facc15">JavaScript</div>
+          <div class="lang-meta">JS / ECMAScript · 1995 — Brendan Eich (Netscape)</div>
+        </div>
+        <span class="lang-badge" style="color:#facc15;border-color:rgba(250,204,21,.4);background:rgba(250,204,21,.08)">Interactividad</span>
+      </div>
+      <div class="lang-body">
+        <div class="lang-desc">
+          <p>JavaScript es el único lenguaje de programación nativo del navegador. Permite crear <strong style="color:#facc15">interactividad, animaciones, validaciones</strong> y consumir datos de APIs. Con Node.js también se usa en el servidor (backend), convirtiéndolo en lenguaje full-stack.</p>
+          <div class="lang-uses">
+            <span class="use-tag">Frontend</span>
+            <span class="use-tag">Backend (Node.js)</span>
+            <span class="use-tag">APIs</span>
+            <span class="use-tag">React / Vue</span>
+            <span class="use-tag">Apps móviles</span>
+          </div>
+        </div>
+        <div class="lang-code">
+          <div class="code-label" style="color:#facc15">Sintaxis JavaScript</div>
+          <pre><span class="cm">// Función con arrow function</span>
+<span class="kw">const</span> saludar = (<span class="nm">nombre</span>) <span class="op">=&gt;</span> {
+  <span class="kw">return</span> <span class="st">`Hola, ${nombre}!`</span>;
+};
+
+<span class="cm">// Fetch a una API</span>
+<span class="fn">fetch</span>(<span class="st">'https://api.ejemplo.com'</span>)
+  .<span class="fn">then</span>(res <span class="op">=&gt;</span> res.<span class="fn">json</span>())
+  .<span class="fn">then</span>(data <span class="op">=&gt;</span> <span class="fn">console</span>.<span class="fn">log</span>(data));</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHP -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo-placeholder" style="background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.3)">
+          <svg viewBox="0 0 32 32" width="38" height="38"><ellipse cx="16" cy="16" rx="15" ry="9" fill="#8892be"/><path d="M9 13h2.5c1.3 0 2 .6 2 1.7 0 1.5-1 2.3-2.8 2.3H9.8L9.4 19H8L9 13zm1 3h1c.8 0 1.2-.3 1.2-1s-.4-.9-1.1-.9h-.8L10 16zm4.5-3h2.5c1.3 0 2 .6 2 1.7 0 1.5-1 2.3-2.8 2.3h-.9L15 19h-1.4l1-6zm1 3h1c.8 0 1.2-.3 1.2-1s-.4-.9-1.1-.9h-.8l-.3 1.9zm4.2-3h1.4l-.4 2.4h.1l1.7-2.4h1.5l-2 2.6.9 3.4h-1.4l-.6-2.6h-.1L19.8 19h-1.5l1.4-9z" fill="#fff"/></svg>
+        </div>
+        <div class="lang-info">
+          <div class="lang-name" style="color:#a78bfa">PHP</div>
+          <div class="lang-meta">Hypertext Preprocessor · 1994 — Rasmus Lerdorf</div>
+        </div>
+        <span class="lang-badge" style="color:#a78bfa;border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.08)">Backend Web</span>
+      </div>
+      <div class="lang-body">
+        <div class="lang-desc">
+          <p>PHP es un lenguaje de scripting del lado del <strong style="color:#a78bfa">servidor</strong>, diseñado especialmente para el desarrollo web. Impulsa plataformas enormes como WordPress, Facebook (en sus inicios) y Wikipedia. Se ejecuta en el servidor y genera HTML dinámico.</p>
+          <div class="lang-uses">
+            <span class="use-tag">WordPress</span>
+            <span class="use-tag">Servidores web</span>
+            <span class="use-tag">Bases de datos</span>
+            <span class="use-tag">Laravel</span>
+          </div>
+        </div>
+        <div class="lang-code">
+          <div class="code-label" style="color:#a78bfa">Sintaxis PHP</div>
+          <pre><span class="cm">// Variables y funciones en PHP</span>
+<span class="op">&lt;?php</span>
+<span class="kw">$nombre</span> = <span class="st">"Cultura Digital"</span>;
+<span class="kw">$año</span>    = <span class="nm">2024</span>;
+
+<span class="kw">function</span> <span class="fn">saludar</span>(<span class="kw">$n</span>) {
+  <span class="kw">return</span> <span class="st">"Hola, $n!"</span>;
+}
+
+<span class="kw">echo</span> <span class="fn">saludar</span>(<span class="kw">$nombre</span>);
+<span class="op">?&gt;</span></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ SECCIÓN 2: ESCRITORIO ════ -->
+
+
+    <!-- Python -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo-placeholder" style="background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.3)">
+          <svg viewBox="0 0 32 32" width="38" height="38"><path d="M15.9 3C11 3 11.3 5.1 11.3 5.1l.01 2.1h4.7v.6H8.9S6 7.5 6 12.5s2.6 4.8 2.6 4.8h1.5v-2.3s-.1-2.6 2.5-2.6h4.4s2.4.04 2.4-2.3V5.6S19.8 3 15.9 3zm-2.4 1.4c.4 0 .8.3.8.8s-.3.8-.8.8-.8-.3-.8-.8.3-.8.8-.8z" fill="#3776ab"/><path d="M16.1 29c4.9 0 4.6-2.1 4.6-2.1l-.01-2.1h-4.7v-.6h7.1S26 24.5 26 19.5s-2.6-4.8-2.6-4.8h-1.5v2.3s.1 2.6-2.5 2.6h-4.4s-2.4-.04-2.4 2.3v3.8S12.2 29 16.1 29zm2.4-1.4c-.4 0-.8-.3-.8-.8s.3-.8.8-.8.8.3.8.8-.3.8-.8.8z" fill="#ffd343"/></svg>
+        </div>
+        <div class="lang-info">
+          <div class="lang-name" style="color:#4ade80">Python</div>
+          <div class="lang-meta">Lenguaje multiparadigma · 1991 — Guido van Rossum</div>
+        </div>
+        <span class="lang-badge" style="color:#4ade80;border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.08)">Multiuso</span>
+      </div>
+      <div class="lang-body">
+        <div class="lang-desc">
+          <p>Python es uno de los lenguajes más populares del mundo por su <strong style="color:#4ade80">sintaxis clara y legible</strong>. Es la opción dominante en Inteligencia Artificial, Machine Learning, ciencia de datos, automatización y scripting. También permite crear apps de escritorio con librerías como Tkinter o PyQt.</p>
+          <div class="lang-uses">
+            <span class="use-tag">IA / ML</span>
+            <span class="use-tag">Data Science</span>
+            <span class="use-tag">Automatización</span>
+            <span class="use-tag">Escritorio</span>
+            <span class="use-tag">Backend</span>
+          </div>
+        </div>
+        <div class="lang-code">
+          <div class="code-label" style="color:#4ade80">Sintaxis Python</div>
+          <pre><span class="cm"># Clase y método en Python</span>
+<span class="kw">class</span> <span class="fn">Estudiante</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>, nombre):
+        <span class="kw">self</span>.nombre = nombre
+
+    <span class="kw">def</span> <span class="fn">presentar</span>(<span class="kw">self</span>):
+        <span class="kw">return</span> <span class="st">f"Soy {self.nombre}"</span>
+
+alumno = <span class="fn">Estudiante</span>(<span class="st">"Samuel"</span>)
+<span class="fn">print</span>(alumno.<span class="fn">presentar</span>())</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Java -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo-placeholder" style="background:rgba(251,146,60,.1);border:1px solid rgba(251,146,60,.3)">
+          <svg viewBox="0 0 32 32" width="38" height="38"><path d="M12.5 22.7s-.9.5.6.7c1.8.2 2.7.2 4.7-.2 0 0 .5.3 1.2.6-4.4 1.9-9.9-.1-6.5-1.1zm-.5-2.4s-1 .7.5.9c1.9.2 3.4.2 6-.3 0 0 .4.3.9.5-5.3 1.5-11.2.1-7.4-1.1z" fill="#f58219"/><path d="M17.3 15.6c1.1 1.2-.3 2.3-.3 2.3s2.7-1.4 1.5-3.1c-1.2-1.6-2.1-2.4 2.8-5.1 0 0-7.7 1.9-4 5.9z" fill="#f58219"/><path d="M23.3 24.5s.7.5-.7.9c-2.6.8-10.7 1-13-.1-.8-.3.7-.8 1.2-.9.5-.1.8-.1.8-.1-.9-.6-5.9 1.3-2.5 1.8 9.2 1.5 16.8-.7 14.2-1.6zm-10.7-7.7s-4.2 1-1.5 1.4c1.1.2 3.4.1 5.4-.1 1.7-.1 3.4-.5 3.4-.5s-.6.3-1 .5c-4 1-11.7.5-9.5-.4 1.9-.8 3.2-.9 3.2-.9zm7.4 4.1c4.1-2.1 2.2-4.2.9-3.9-.3.1-.5.2-.5.2s.1-.2.4-.3c2.8-1 5 3-.8 4.5 0 0 .1-.1 0-.5z" fill="#f58219"/><path d="M19 3s2.4 2.4-2.3 6.1c-3.8 3-1 4.1 0 5.8-1.9-1.7-3.3-3.2-2.4-4.6 1.4-2.1 5.3-3.1 4.7-7.3z" fill="#f58219"/><path d="M13.1 29.1c3.9.3 9.9-.2 10.1-1.9 0 0-.3.7-3.2 1.2-3.3.6-7.4.5-9.8.1 0 0 .5.4 2.9.6z" fill="#f58219"/></svg>
+        </div>
+        <div class="lang-info">
+          <div class="lang-name" style="color:#fb923c">Java</div>
+          <div class="lang-meta">Lenguaje orientado a objetos · 1995 — James Gosling (Sun)</div>
+        </div>
+        <span class="lang-badge" style="color:#fb923c;border-color:rgba(251,146,60,.4);background:rgba(251,146,60,.08)">Empresarial</span>
+      </div>
+      <div class="lang-body">
+        <div class="lang-desc">
+          <p>Java es un lenguaje <strong style="color:#fb923c">multiplataforma</strong> basado en el principio "escribe una vez, ejecuta en cualquier lugar" (WORA). Es el estándar en aplicaciones empresariales, sistemas bancarios y fue el lenguaje oficial de Android durante muchos años.</p>
+          <div class="lang-uses">
+            <span class="use-tag">Android</span>
+            <span class="use-tag">Empresas</span>
+            <span class="use-tag">Escritorio</span>
+            <span class="use-tag">Servidores</span>
+          </div>
+        </div>
+        <div class="lang-code">
+          <div class="code-label" style="color:#fb923c">Sintaxis Java</div>
+          <pre><span class="cm">// Clase principal en Java</span>
+<span class="kw">public class</span> <span class="fn">HolaMundo</span> {
+
+  <span class="kw">public static void</span> <span class="fn">main</span>(
+      String[] args) {
+
+    String msg = <span class="st">"Cultura Digital"</span>;
+    <span class="fn">System</span>.out.<span class="fn">println</span>(
+        <span class="st">"Hola: "</span> + msg);
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- C# -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo-placeholder" style="background:rgba(244,114,182,.1);border:1px solid rgba(244,114,182,.3)">
+          <svg viewBox="0 0 32 32" width="38" height="38"><path d="M16 3L4 9.5v13L16 29l12-6.5v-13L16 3zm0 2.3l9.5 5.2v11L16 26.7 6.5 21.5v-11L16 5.3zm-3.2 5.5c-2.5 0-4.4 2-4.4 4.7 0 3 1.9 5.1 4.7 5.1 1.3 0 2.4-.5 3.2-1.4l-1.3-1.1c-.5.6-1.1.9-1.9.9-1.6 0-2.7-1.2-2.7-3 0-1.7 1.1-2.9 2.6-2.9.8 0 1.5.3 2 .9l1.3-1.1c-.8-1.3-1.9-2.1-3.5-2.1zm6.5 1.4v1.5h-1v1.4h1v1.5h1.4v-1.5h1v-1.4h-1v-1.5h-1.4zm3 0v1.5h-1v1.4h1v1.5h1.4v-1.5h1v-1.4h-1v-1.5h-1.4z" fill="#9b4f96"/></svg>
+        </div>
+        <div class="lang-info">
+          <div class="lang-name" style="color:#f472b6">C#</div>
+          <div class="lang-meta">C Sharp · 2000 — Anders Hejlsberg (Microsoft)</div>
+        </div>
+        <span class="lang-badge" style="color:#f472b6;border-color:rgba(244,114,182,.4);background:rgba(244,114,182,.08)">Microsoft / Unity</span>
+      </div>
+      <div class="lang-body">
+        <div class="lang-desc">
+          <p>C# es el lenguaje estrella del ecosistema <strong style="color:#f472b6">Microsoft</strong>. Se usa para crear aplicaciones de escritorio con Windows Forms y WPF, videojuegos con el motor Unity, aplicaciones web con ASP.NET, y servicios en la nube con Azure.</p>
+          <div class="lang-uses">
+            <span class="use-tag">Videojuegos (Unity)</span>
+            <span class="use-tag">Windows Apps</span>
+            <span class="use-tag">ASP.NET</span>
+            <span class="use-tag">Azure</span>
+          </div>
+        </div>
+        <div class="lang-code">
+          <div class="code-label" style="color:#f472b6">Sintaxis C#</div>
+          <pre><span class="cm">// Programa básico en C#</span>
+<span class="kw">using</span> System;
+
+<span class="kw">class</span> <span class="fn">Programa</span> {
+  <span class="kw">static void</span> <span class="fn">Main</span>() {
+
+    <span class="kw">string</span> materia =
+        <span class="st">"Cultura Digital"</span>;
+
+    Console.<span class="fn">WriteLine</span>(
+        <span class="st">$"Materia: {materia}"</span>);
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ SECCIÓN 3: DISEÑO Y MAQUETACIÓN ════ -->
+
+
+    <!-- SASS/SCSS -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo-placeholder" style="background:rgba(244,114,182,.1);border:1px solid rgba(244,114,182,.3)">
+          <svg viewBox="0 0 32 32" width="38" height="38"><circle cx="16" cy="16" r="13" fill="#cd6799"/><path d="M21.3 18.6c-.5.3-1 .5-1.6.7-.2-.3-.5-.6-.9-.9-1.1-.8-2.5-1-3.4-.7-.2.1-.3.1-.4.2.5.3 1.1.6 1.6.9 1.3.7 2.5 1.4 2.8 2.5.4 1.3-.4 2.8-2.3 3.3-2.2.7-4.4-.1-5.4-1.3-.8-1-.8-2.1-.2-2.9.5-.6 1.3-1 2.1-1.2 0 .3.1.6.2.9-.4.1-.8.3-1.1.6-.6.6-.4 1.5.3 2 .8.6 2.4.7 3.5.1.8-.4 1.1-1.2.7-1.8-.3-.5-1-.9-1.8-1.3-.4-.2-.9-.5-1.3-.8-.7-.5-1.2-1.1-1-1.9.2-.9 1.1-1.5 2.1-1.8 1.3-.4 2.8-.2 3.9.5.6.4 1 .8 1.3 1.3l.9-.5z" fill="#fff"/><path d="M10.8 21.8c.2.2.4.4.6.5 1 .7 2.5.8 3.4.3.8-.4 1-1.1.7-1.6-.3-.5-1-.9-1.7-1.3-.4-.2-.9-.5-1.3-.8l-.2-.2c-.3.1-.6.3-.8.5-.5.7-.4 1.7.2 2.6z" fill="#fff" opacity=".4"/></svg>
+        </div>
+        <div class="lang-info">
+          <div class="lang-name" style="color:#f472b6">SASS / SCSS</div>
+          <div class="lang-meta">Syntactically Awesome Style Sheets · 2006 — Hampton Catlin</div>
+        </div>
+        <span class="lang-badge" style="color:#f472b6;border-color:rgba(244,114,182,.4);background:rgba(244,114,182,.08)">CSS Avanzado</span>
+      </div>
+      <div class="lang-body">
+        <div class="lang-desc">
+          <p>SASS es un <strong style="color:#f472b6">preprocesador de CSS</strong> que añade funcionalidades poderosas: variables, anidación, mixins, funciones y módulos. Permite escribir hojas de estilo más limpias, organizadas y reutilizables. Se compila a CSS estándar antes de ser usado por el navegador.</p>
+          <div class="lang-uses">
+            <span class="use-tag">Variables</span>
+            <span class="use-tag">Mixins</span>
+            <span class="use-tag">Anidación</span>
+            <span class="use-tag">Módulos CSS</span>
+          </div>
+        </div>
+        <div class="lang-code">
+          <div class="code-label" style="color:#f472b6">Sintaxis SCSS</div>
+          <pre><span class="cm">// Variables y anidación en SCSS</span>
+<span class="kw">$color-acento</span>: <span class="vl">#a78bfa</span>;
+<span class="kw">$radio</span>: <span class="vl">12px</span>;
+
+<span class="cl">.tarjeta</span> {
+  <span class="pr">border-radius</span>: <span class="vl">$radio</span>;
+
+  <span class="cl">&amp;:hover</span> {
+    <span class="pr">background</span>: <span class="vl">$color-acento</span>;
+    <span class="pr">transform</span>: <span class="vl">scale(1.02)</span>;
+  }
+
+  <span class="cl">.titulo</span> { <span class="pr">color</span>: <span class="vl">$color-acento</span>; }
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- SQL -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo-placeholder" style="background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3)">
+          <svg viewBox="0 0 32 32" width="38" height="38"><ellipse cx="16" cy="9" rx="10" ry="4" fill="#22d3ee"/><path d="M6 9v5c0 2.2 4.5 4 10 4s10-1.8 10-4V9c0 2.2-4.5 4-10 4S6 11.2 6 9z" fill="#0891b2"/><path d="M6 14v5c0 2.2 4.5 4 10 4s10-1.8 10-4v-5c0 2.2-4.5 4-10 4S6 16.2 6 14z" fill="#0e7490"/><path d="M6 19v5c0 2.2 4.5 4 10 4s10-1.8 10-4v-5c0 2.2-4.5 4-10 4S6 21.2 6 19z" fill="#155e75"/></svg>
+        </div>
+        <div class="lang-info">
+          <div class="lang-name" style="color:#22d3ee">SQL</div>
+          <div class="lang-meta">Structured Query Language · 1974 — IBM Research</div>
+        </div>
+        <span class="lang-badge" style="color:#22d3ee;border-color:rgba(34,211,238,.4);background:rgba(34,211,238,.08)">Bases de Datos</span>
+      </div>
+      <div class="lang-body">
+        <div class="lang-desc">
+          <p>SQL es el lenguaje estándar para <strong style="color:#22d3ee">gestionar bases de datos relacionales</strong>. Permite crear, consultar, actualizar y eliminar datos de manera estructurada. Es fundamental en cualquier aplicación que almacene información: desde redes sociales hasta sistemas bancarios.</p>
+          <div class="lang-uses">
+            <span class="use-tag">MySQL</span>
+            <span class="use-tag">PostgreSQL</span>
+            <span class="use-tag">SQLite</span>
+            <span class="use-tag">Data Analysis</span>
+          </div>
+        </div>
+        <div class="lang-code">
+          <div class="code-label" style="color:#22d3ee">Sintaxis SQL</div>
+          <pre><span class="cm">-- Crear tabla y consultar datos</span>
+<span class="kw">CREATE TABLE</span> estudiantes (
+  id   <span class="kw">INT</span> <span class="kw">PRIMARY KEY</span>,
+  nombre <span class="kw">VARCHAR</span>(<span class="nm">100</span>),
+  grado  <span class="kw">INT</span>
+);
+
+<span class="kw">SELECT</span> nombre, grado
+<span class="kw">FROM</span>   estudiantes
+<span class="kw">WHERE</span>  grado <span class="op">&gt;=</span> <span class="nm">9</span>
+<span class="kw">ORDER BY</span> nombre <span class="kw">ASC</span>;</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- Figma / Diseño UI -->
+    <div class="lang-card">
+      <div class="lang-header">
+        <div class="lang-logo-placeholder" style="background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.3)">
+          <svg viewBox="0 0 32 32" width="38" height="38"><path d="M12 29c2.2 0 4-1.8 4-4v-4h-4c-2.2 0-4 1.8-4 4s1.8 4 4 4z" fill="#0acf83"/><path d="M8 16c0-2.2 1.8-4 4-4h4v8h-4c-2.2 0-4-1.8-4-4z" fill="#a259ff"/><path d="M8 8c0-2.2 1.8-4 4-4h4v8h-4C9.8 12 8 10.2 8 8z" fill="#f24e1e"/><path d="M16 4h4c2.2 0 4 1.8 4 4s-1.8 4-4 4h-4V4z" fill="#ff7262"/><path d="M24 16c0 2.2-1.8 4-4 4s-4-1.8-4-4 1.8-4 4-4 4 1.8 4 4z" fill="#1abcfe"/></svg>
+        </div>
+        <div class="lang-info">
+          <div class="lang-name" style="color:#a78bfa">Figma + CSS Grid</div>
+          <div class="lang-meta">Diseño UI/UX y maquetación web · 2016 — Dylan Field</div>
+        </div>
+        <span class="lang-badge" style="color:#a78bfa;border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.08)">UI / UX</span>
+      </div>
+      <div class="lang-body">
+        <div class="lang-desc">
+          <p>Figma es la herramienta de <strong style="color:#a78bfa">diseño de interfaces</strong> más popular del mundo. Combinada con CSS Grid y Flexbox, permite diseñar y maquetar interfaces responsivas profesionales. Es el puente entre el diseño visual y el código de producción.</p>
+          <div class="lang-uses">
+            <span class="use-tag">Prototipos</span>
+            <span class="use-tag">Wireframes</span>
+            <span class="use-tag">CSS Grid</span>
+            <span class="use-tag">Design Systems</span>
+            <span class="use-tag">Colaboración</span>
+          </div>
+        </div>
+        <div class="lang-code">
+          <div class="code-label" style="color:#a78bfa">CSS Grid Layout</div>
+          <pre><span class="cm">/* Layout con CSS Grid */</span>
+<span class="cl">.pagina</span> {
+  <span class="pr">display</span>: <span class="vl">grid</span>;
+  <span class="pr">grid-template-areas</span>:
+    <span class="st">"header header"</span>
+    <span class="st">"nav    main  "</span>
+    <span class="st">"footer footer"</span>;
+  <span class="pr">grid-template-columns</span>:
+      <span class="vl">200px 1fr</span>;
+  <span class="pr">gap</span>: <span class="vl">16px</span>;
+}</pre>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-school">Centro de Bachillerato Tecnológico Industrial y de Servicios 144</p>
+      <p class="footer-specialty">Especialidad: Inteligencia Artificial</p>
+      <p class="footer-author">Samuel Husai Lopez Ramos</p>
+      <div class="footer-line"></div>
+      <p class="footer-author" style="margin-top:8px;opacity:.65;">Profesor: Jordy Chirino Balcazar</p>
+    </div>
+  </footer>
+
+</body>
+</html>

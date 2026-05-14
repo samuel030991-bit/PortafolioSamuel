@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio – Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sky-1: #0a1628;
+      --sky-2: #0e2a4a;
+      --sky-3: #1565c0;
+      --sky-4: #42a5f5;
+      --sky-5: #90caf9;
+      --sky-6: #e3f2fd;
+      --accent: #29b6f6;
+      --accent-glow: #4fc3f7;
+      --white: #ffffff;
+      --container-bg: #0a0a0a;
+    }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: var(--container-bg);
+      color: var(--white);
+      min-height: 100vh;
+    }
+
+    /* ══════════════════════════════════════
+       PORTADA
+    ══════════════════════════════════════ */
+    .cover {
+      background: linear-gradient(160deg,
+        var(--sky-1) 0%,
+        var(--sky-2) 30%,
+        var(--sky-3) 65%,
+        var(--sky-4) 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 60px 20px 80px;
+      text-align: center;
+    }
+
+    /* orbes de fondo */
+    .cover::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(66,165,245,.25) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      animation: pulse 6s ease-in-out infinite;
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(144,202,249,.18) 0%, transparent 70%);
+      bottom: -80px; left: -80px;
+      animation: pulse 8s ease-in-out infinite reverse;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1);    opacity: .7; }
+      50%       { transform: scale(1.15); opacity: 1;  }
+    }
+
+    /* cuadrícula decorativa */
+    .cover-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(66,165,245,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(66,165,245,.06) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+    }
+
+    .cover-content { position: relative; z-index: 2; }
+
+    .label-portafolio {
+      font-size: .85rem; font-weight: 300; letter-spacing: .45em;
+      text-transform: uppercase; color: var(--sky-5);
+      margin-bottom: 12px; opacity: .85;
+    }
+
+    .title-main {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      font-weight: 900; line-height: 1;
+      color: var(--white);
+      text-shadow: 0 0 20px rgba(79,195,247,.6), 0 0 60px rgba(79,195,247,.3);
+      letter-spacing: .05em; margin-bottom: 18px;
+    }
+
+    .subtitle-specialty {
+      font-size: clamp(1rem, 3vw, 1.5rem); font-weight: 600;
+      letter-spacing: .25em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 28px;
+    }
+
+    .divider {
+      width: 80px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
+      margin: 0 auto 24px;
+    }
+
+    /* ── nombre del autor ── */
+    .author-name {
+      font-size: 1.1rem; font-weight: 400; letter-spacing: .18em;
+      color: var(--sky-6); margin-bottom: 48px; opacity: .9;
+    }
+
+    /* ── barra de redes sociales ── */
+    .social-bar {
+      display: flex; gap: 24px;
+      justify-content: center; align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--sky-5);
+      font-size: .95rem; font-weight: 600; letter-spacing: .1em;
+      border: 1px solid rgba(144,202,249,.3);
+      padding: 10px 22px; border-radius: 50px;
+      transition: all .3s ease; backdrop-filter: blur(6px);
+      background: rgba(21,101,192,.15);
+    }
+    .social-link:hover {
+      background: rgba(41,182,246,.25);
+      border-color: var(--accent);
+      color: var(--white);
+      box-shadow: 0 0 18px rgba(41,182,246,.4);
+      transform: translateY(-2px);
+    }
+    .social-icon { width: 20px; height: 20px; fill: currentColor; }
+
+
+    /* ══════════════════════════════════════
+       SECCIÓN DE CARDS
+    ══════════════════════════════════════ */
+    .cards-section { background: var(--container-bg); padding: 70px 40px; }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 700;
+      letter-spacing: .3em; text-transform: uppercase; color: var(--accent);
+      text-align: center; margin-bottom: 40px; opacity: .8;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: #ffffff; color: #111;
+      border-radius: 12px; overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,.5);
+      display: flex; flex-direction: column;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 36px rgba(41,182,246,.2);
+    }
+
+    /* ── imagen de la card ── */
+    .card-img-wrap {
+      position: relative;
+      height: 180px;
+      overflow: hidden;
+      background: #1a2a4a;          /* color de fondo mientras carga */
+      flex-shrink: 0;
+    }
+    .card-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .4s ease;
+    }
+    .card:hover .card-img-wrap img { transform: scale(1.05); }
+
+    /* overlay con botón para cambiar imagen */
+    .img-overlay {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,.38);
+      opacity: 0; transition: opacity .25s ease;
+    }
+    .card-img-wrap:hover .img-overlay { opacity: 1; }
+
+    .upload-label {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      color: #fff; font-size: .8rem; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase; cursor: pointer;
+      padding: 10px 20px;
+      border: 1.5px dashed rgba(255,255,255,.75); border-radius: 8px;
+      backdrop-filter: blur(4px);
+      background: rgba(21,101,192,.4);
+      transition: background .2s;
+    }
+    .upload-label:hover { background: rgba(41,182,246,.55); }
+    .upload-label svg {
+      width: 22px; height: 22px; fill: none;
+      stroke: #fff; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .upload-input { display: none; }
+
+    /* ── cuerpo de la card ── */
+    .card-body {
+      padding: 20px 20px 24px; flex: 1;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-tag {
+      font-size: .72rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: #1565c0;
+    }
+    .card-title {
+      font-family: 'Orbitron', sans-serif; font-size: .95rem; font-weight: 700;
+      color: #0d1b2a; line-height: 1.3;
+    }
+    .card-desc {
+      font-size: .95rem; color: #444; line-height: 1.5; flex: 1;
+    }
+    .btn-task {
+      display: inline-block; margin-top: 12px; padding: 10px 22px;
+      background: #1565c0; color: #fff;
+      font-size: .9rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; border: none; border-radius: 6px;
+      cursor: pointer; text-decoration: none;
+      transition: background .25s ease, transform .2s ease;
+      align-self: flex-start;
+    }
+    .btn-task:hover { background: #42a5f5; transform: scale(1.03); }
+
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    footer {
+      background: linear-gradient(180deg, #050e1a 0%, #091525 100%);
+      border-top: 1px solid rgba(66,165,245,.18);
+      padding: 40px 40px 28px; text-align: center;
+    }
+    .footer-inner {
+      max-width: 700px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .footer-school {
+      font-family: 'Orbitron', sans-serif; font-size: .8rem; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase; color: var(--accent);
+    }
+    .footer-specialty {
+      font-size: .95rem; font-weight: 600;
+      letter-spacing: .15em; color: var(--sky-5);
+    }
+    .footer-author {
+      font-size: .88rem; color: rgba(144,202,249,.6);
+      letter-spacing: .1em; margin-top: 4px;
+    }
+    .footer-line {
+      width: 50px; height: 1px;
+      background: rgba(66,165,245,.3); margin: 10px auto 0;
+    }
+
+    /* ══════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════ */
+    @media (max-width: 600px) {
+      .cards-grid  { grid-template-columns: 1fr; }
+      .cards-section { padding: 50px 20px; }
+      .social-bar  { gap: 14px; }
+      footer       { padding: 30px 20px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+
+<!-- ══════════════════════════════════════════════════
+     PORTADA
+     ─ Cambia el título, especialidad y nombre aquí
+══════════════════════════════════════════════════ -->
+<section class="cover">
+  <div class="cover-grid"></div>
+
+  <div class="cover-content">
+
+    <p class="label-portafolio">Portafolio</p>
+
+    <!-- TÍTULO PRINCIPAL -->
+    <h1 class="title-main">Cultura Digital 2</h1>
+
+    <!-- ESPECIALIDAD -->
+    <p class="subtitle-specialty">Inteligencia Artificial</p>
+
+    <div class="divider"></div>
+
+    <!-- TU NOMBRE -->
+    <p class="author-name">Samuel Husai Lopez Ramos</p>
+
+    <!-- ══ REDES SOCIALES ══════════════════════════
+         Para agregar una red: copia uno de los <a> de abajo,
+         cambia el href y el texto, y pega el ícono SVG correcto.
+         Para quitar una red: borra el <a> completo.
+    ════════════════════════════════════════════════ -->
+    <div class="social-bar">
+
+      <!-- FACEBOOK – cambia el href -->
+      <a class="social-link" href="https://www.facebook.com/Samuel Hlr" target="_blank">
+        <svg class="social-icon" viewBox="0 0 24 24">
+          <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657
+          9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89
+          3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243
+          0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343
+          21.129 22 16.99 22 12z"/>
+        </svg>
+        Facebook
+      </a>
+
+      <!-- INSTAGRAM – cambia el href -->
+      <a class="social-link" href="https://www.instagram.com/sxm.hlr" target="_blank">
+        <svg class="social-icon" viewBox="0 0 24 24">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691
+          4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012
+          3.584-.069 4.849-.149 3.225-1.664 4.771-4.919
+          4.919-1.266.058-1.644.07-4.85.07-3.204
+          0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849
+          0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771
+          4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12
+          0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073
+          7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072
+          4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741
+          24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2
+          6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948
+          0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014
+          15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0
+          000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44
+          1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+        Instagram
+      </a>
+
+
+    </div>
+    <!-- ═══════════════════════════════════════════ -->
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     SECCIÓN DE CARDS
+══════════════════════════════════════════════════ -->
+<section class="cards-section">
+  <p class="section-title">Mis trabajos</p>
+
+  <div class="cards-grid">
+
+
+    <!-- ┌─────────────────────────────────────────┐
+         │  CARD 1                                 │
+         │  Cambia: imagen src, tag, título,       │
+         │  descripción y href del botón           │
+         └─────────────────────────────────────────┘ -->
+    <div class="card">
+
+      <div class="card-img-wrap" id="wrap-1">
+        <img src = "imagenes/tim.jpg" width="100%"
+             onerror="this.style.display='none'">
+
+        <div class="img-overlay">
+          <label class="upload-label" for="file-1">
+            <svg viewBox="0 0 24 24">
+              <polyline points="16 16 12 12 8 16"/>
+              <line x1="12" y1="12" x2="12" y2="21"/>
+              <path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/>
+            </svg>
+            Cambiar imagen
+          </label>
+          <input class="upload-input" type="file" id="file-1"
+                 accept="image/*" onchange="cambiarImagen(this, 1)">
+        </div>
+      </div>
+
+      <div class="card-body">
+        <span class="card-tag">TAREA 01</span>
+        <h2 class="card-title">El padre del internet</h2>
+        <p class="card-desc">Tim Bernes Lee es considerador el padre del internet, creador de la WWW</p>
+        <a href="tarea1.html" class="btn-task">Ver tarea</a>
+      </div>
+    </div>
+
+
+    <!-- ┌─────────────────────────────────────────┐
+         │  CARD 2                                 │
+         └─────────────────────────────────────────┘ -->
+    <div class="card">
+
+      <div class="card-img-wrap" id="wrap-2">
+        <img src = "imagenes/lenguajes.jpg" width="100%"
+             onerror="this.style.display='none'">
+        <div class="img-overlay">
+          <label class="upload-label" for="file-2">
+            <svg viewBox="0 0 24 24">
+              <polyline points="16 16 12 12 8 16"/>
+              <line x1="12" y1="12" x2="12" y2="21"/>
+              <path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/>
+            </svg>
+            Cambiar imagen
+          </label>
+          <input class="upload-input" type="file" id="file-2"
+                 accept="image/*" onchange="cambiarImagen(this, 2)">
+        </div>
+      </div>
+
+      <div class="card-body">
+        <span class="card-tag">TAREA 02</span>
+        <h2 class="card-title">Lenguajes de Diseño y Programación</h2>
+        <p class="card-desc">Existen diferentes lenguajes, cada uno con un enfoque específico: lenguajes de diseño y maquetación, y lenguajes de programación.</p>
+        <a href="tarea2.html" class="btn-task">Ver tarea</a>
+      </div>
+    </div>
+
+
+    <!-- ┌─────────────────────────────────────────┐
+         │  CARD 3                                 │
+         └─────────────────────────────────────────┘ -->
+    <div class="card">
+
+      <div class="card-img-wrap" id="wrap-3">
+        <img src = "imagenes/html.jpg" width="100%"
+             onerror="this.style.display='none'">
+        <div class="img-overlay">
+          <label class="upload-label" for="file-3">
+            <svg viewBox="0 0 24 24">
+              <polyline points="16 16 12 12 8 16"/>
+              <line x1="12" y1="12" x2="12" y2="21"/>
+              <path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/>
+            </svg>
+            Cambiar imagen
+          </label>
+          <input class="upload-input" type="file" id="file-3"
+                 accept="image/*" onchange="cambiarImagen(this, 3)">
+        </div>
+      </div>
+
+      <div class="card-body">
+        <span class="card-tag">TAREA 03</span>
+        <h2 class="card-title">Guía para aprender HTML 5</h2>
+        <p class="card-desc">HTML 5 es la última versión del lenguaje HTML utilizado para crear y estructurar el contenido de las páginas web.</p>
+        <a href="tarea3.html" class="btn-task">Ver tarea</a>
+      </div>
+    </div>
+
+
+    <!-- ┌─────────────────────────────────────────┐
+         │  CARD 4                                 │
+         └─────────────────────────────────────────┘ -->
+    <div class="card">
+
+      <div class="card-img-wrap" id="wrap-4">
+        <img src = "imagenes/css.jpg" width="100%"
+             onerror="this.style.display='none'">
+        <div class="img-overlay">
+          <label class="upload-label" for="file-4">
+            <svg viewBox="0 0 24 24">
+              <polyline points="16 16 12 12 8 16"/>
+              <line x1="12" y1="12" x2="12" y2="21"/>
+              <path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/>
+            </svg>
+            Cambiar imagen
+          </label>
+          <input class="upload-input" type="file" id="file-4"
+                 accept="image/*" onchange="cambiarImagen(this, 4)">
+        </div>
+      </div>
+
+      <div class="card-body">
+        <span class="card-tag">TAREA 04</span>
+        <h2 class="card-title">Guía para Aprender CSS3</h2>
+        <p class="card-desc">CSS3 es una tecnología que permite aplicar estilos visuales a las páginas web escritas en HTML.</p>
+        <a href="tarea4.html" class="btn-task">Ver tarea</a>
+      </div>
+    </div>
+
+
+    <!-- ┌─────────────────────────────────────────┐
+         │  CARD 5                                 │
+         └─────────────────────────────────────────┘ -->
+    <div class="card">
+
+      <div class="card-img-wrap" id="wrap-5">
+        <img src = "imagenes/htmlcss.jpg" width="100%"
+             onerror="this.style.display='none'">
+        <div class="img-overlay">
+          <label class="upload-label" for="file-5">
+            <svg viewBox="0 0 24 24">
+              <polyline points="16 16 12 12 8 16"/>
+              <line x1="12" y1="12" x2="12" y2="21"/>
+              <path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/>
+            </svg>
+            Cambiar imagen
+          </label>
+          <input class="upload-input" type="file" id="file-5"
+                 accept="image/*" onchange="cambiarImagen(this, 5)">
+        </div>
+      </div>
+
+      <div class="card-body">
+        <span class="card-tag">UNIDAD 5</span>
+        <h2 class="card-title">Practica html y css</h2>
+        <p class="card-desc">En esta practica se hace uso de la estructura basica de html y css, para famirializarse con la estructura del codigo</p>
+         <a href="https://samuel030991-bit.github.io/PRACTICAHTML-/" target="_blank" class="btn-task">Ver tarea</a>
+      </div>
+    </div>
+
+
+    <!-- ┌─────────────────────────────────────────┐
+         │  CARD 6 – Conceptos Generales de Python │
+         └─────────────────────────────────────────┘ -->
+    <div class="card">
+
+      <div class="card-img-wrap" id="wrap-6">
+        <img  src = "imagenes/phyton.jpg" width="100%"
+             onerror="this.style.display='none'">
+        <div class="img-overlay">
+          <label class="upload-label" for="file-6">
+            <svg viewBox="0 0 24 24">
+              <polyline points="16 16 12 12 8 16"/>
+              <line x1="12" y1="12" x2="12" y2="21"/>
+              <path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/>
+            </svg>
+            Cambiar imagen
+          </label>
+          <input class="upload-input" type="file" id="file-6"
+                 accept="image/*" onchange="cambiarImagen(this, 6)">
+        </div>
+      </div>
+
+      <div class="card-body">
+        <span class="card-tag">UNIDAD 6</span>
+        <h2 class="card-title">Conceptos Generales de Python</h2>
+        <p class="card-desc">Variables, tipos de datos, condicionales, ciclos y funciones: los fundamentos del lenguaje de programación más popular del mundo.</p>
+        <a href="tarea6.html" class="btn-task">Ver tarea</a>
+      </div>
+    </div>
+
+
+    <!-- ┌─────────────────────────────────────────┐
+         │  CARD 7 – Componentes del Arduino       │
+         └─────────────────────────────────────────┘ -->
+    <div class="card">
+
+      <div class="card-img-wrap" id="wrap-7">
+        <img  src = "imagenes/arduino.jpg" width="100%"
+             onerror="this.style.display='none'">
+        <div class="img-overlay">
+          <label class="upload-label" for="file-7">
+            <svg viewBox="0 0 24 24">
+              <polyline points="16 16 12 12 8 16"/>
+              <line x1="12" y1="12" x2="12" y2="21"/>
+              <path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/>
+            </svg>
+            Cambiar imagen
+          </label>
+          <input class="upload-input" type="file" id="file-7"
+                 accept="image/*" onchange="cambiarImagen(this, 7)">
+        </div>
+      </div>
+
+      <div class="card-body">
+        <span class="card-tag">UNIDAD 7</span>
+        <h2 class="card-title">Componentes del Arduino</h2>
+        <p class="card-desc">Microcontrolador, pines digitales y analógicos, cristal oscilador, alimentación y más: conoce cada parte de la placa Arduino UNO.</p>
+        <a href="tarea7.html" class="btn-task">Ver tarea</a>
+      </div>
+    </div>
+
+
+  </div><!-- /cards-grid -->
+</section>
+
+
+<!-- ══════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <p class="footer-school">Centro de Bachillerato Tecnológico Industrial y de Servicios 144</p>
+    <p class="footer-specialty">Especialidad: Inteligencia Artificial</p>
+    <p class="footer-author">Samuel Husai Lopez Ramos</p>
+    <div class="footer-line"></div>
+    <p class="footer-author" style="margin-top:8px; opacity:.75;">
+      Profesor: Jordy Chirino Balcazar
+    </p>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════════════════
+     JAVASCRIPT
+     Permite cambiar la imagen de cada card en vivo
+     pasando el puntero sobre ella y haciendo clic.
+══════════════════════════════════════════════════ -->
+<script>
+  /**
+   * cambiarImagen(input, n)
+   * Reemplaza la imagen de la card n con el archivo
+   * que el usuario seleccionó desde su computadora.
+   */
+  function cambiarImagen(input, n) {
+    const archivo = input.files[0];
+    if (!archivo) return;
+
+    const lector = new FileReader();
+    lector.onload = function (e) {
+      const img = document.getElementById('img-' + n);
+      img.src = e.target.result;
+      img.style.display = 'block';
+    };
+    lector.readAsDataURL(archivo);
+  }
+</script>
+
+
+</body>
+</html>

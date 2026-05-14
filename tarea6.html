@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conceptos Generales de Python – Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sky-1: #0a1628;
+      --sky-2: #0e2a4a;
+      --sky-3: #1565c0;
+      --sky-4: #42a5f5;
+      --sky-5: #90caf9;
+      --sky-6: #e3f2fd;
+      --accent: #29b6f6;
+      --accent-glow: #4fc3f7;
+      --white: #ffffff;
+      --container-bg: #0a0a0a;
+      --py-yellow: #FFD43B;
+      --py-blue: #4B8BBE;
+    }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: var(--container-bg);
+      color: var(--white);
+      min-height: 100vh;
+    }
+
+    /* ───── HERO ───── */
+    .hero {
+      background: linear-gradient(160deg, var(--sky-1) 0%, var(--sky-2) 30%, var(--sky-3) 65%, var(--sky-4) 100%);
+      min-height: 38vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 60px 20px 50px;
+      text-align: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(66,165,245,.25) 0%, transparent 70%);
+      top: -80px; right: -80px;
+      animation: pulse 6s ease-in-out infinite;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(144,202,249,.18) 0%, transparent 70%);
+      bottom: -50px; left: -50px;
+      animation: pulse 8s ease-in-out infinite reverse;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); opacity: .7; }
+      50%      { transform: scale(1.15); opacity: 1; }
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(66,165,245,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(66,165,245,.06) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; }
+
+    .hero-badge {
+      font-size: .8rem; font-weight: 600; letter-spacing: .3em;
+      text-transform: uppercase; color: var(--py-yellow);
+      margin-bottom: 10px; opacity: .9;
+    }
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 5vw, 3.5rem);
+      font-weight: 900; line-height: 1.1;
+      color: var(--white);
+      text-shadow: 0 0 20px rgba(79,195,247,.6), 0 0 60px rgba(79,195,247,.3);
+      letter-spacing: .05em; margin-bottom: 14px;
+    }
+    .hero-sub {
+      font-size: clamp(.95rem, 2.5vw, 1.2rem); font-weight: 400;
+      color: var(--sky-5); max-width: 580px; margin: 0 auto 20px;
+      line-height: 1.6;
+    }
+    .divider {
+      width: 80px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--py-yellow), transparent);
+      margin: 0 auto 18px;
+    }
+
+    /* ── botón regresar ── */
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; color: var(--sky-5);
+      font-size: .9rem; font-weight: 600; letter-spacing: .1em;
+      border: 1px solid rgba(144,202,249,.35);
+      padding: 9px 20px; border-radius: 50px;
+      transition: all .3s ease; backdrop-filter: blur(6px);
+      background: rgba(21,101,192,.2);
+      margin-top: 6px;
+    }
+    .btn-back:hover {
+      background: rgba(41,182,246,.3); border-color: var(--accent);
+      color: var(--white); box-shadow: 0 0 16px rgba(41,182,246,.4);
+      transform: translateY(-2px);
+    }
+
+    /* ───── CONTENIDO ───── */
+    .content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    /* ── Sección de concepto ── */
+    .concept-block {
+      background: #111827;
+      border: 1px solid rgba(66,165,245,.15);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 28px rgba(0,0,0,.4);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .concept-block:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 36px rgba(41,182,246,.15);
+    }
+    .concept-header {
+      display: flex; align-items: center; gap: 14px;
+      padding: 20px 24px;
+      background: linear-gradient(90deg, rgba(21,101,192,.35) 0%, rgba(21,101,192,.05) 100%);
+      border-bottom: 1px solid rgba(66,165,245,.12);
+    }
+    .concept-icon {
+      font-size: 1.8rem; line-height: 1;
+    }
+    .concept-header-text {}
+    .concept-tag {
+      font-size: .7rem; font-weight: 600; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--py-yellow); margin-bottom: 3px;
+    }
+    .concept-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem; font-weight: 700; color: var(--white);
+    }
+    .concept-body {
+      padding: 22px 24px 24px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .concept-desc {
+      font-size: 1rem; color: #b0bec5; line-height: 1.7;
+    }
+    .concept-desc strong { color: var(--sky-5); }
+
+    /* ── bloque de código ── */
+    .code-block {
+      background: #0d1117;
+      border: 1px solid rgba(255,212,59,.15);
+      border-left: 3px solid var(--py-yellow);
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    .code-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 16px;
+      background: rgba(255,212,59,.06);
+      border-bottom: 1px solid rgba(255,212,59,.1);
+    }
+    .code-lang {
+      font-size: .72rem; font-weight: 700; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--py-yellow);
+    }
+    .code-dots { display: flex; gap: 6px; }
+    .code-dots span {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .code-dots span:nth-child(1) { background: #ff5f57; }
+    .code-dots span:nth-child(2) { background: #febc2e; }
+    .code-dots span:nth-child(3) { background: #28c840; }
+
+    pre {
+      margin: 0;
+      padding: 18px 20px;
+      font-family: 'Fira Code', 'Courier New', monospace;
+      font-size: .88rem;
+      line-height: 1.65;
+      color: #e6edf3;
+      white-space: pre;
+      tab-size: 4;
+    }
+
+    /* colores sintaxis manual */
+    .kw  { color: #ff7b72; }   /* keywords: def, if, for… */
+    .fn  { color: #d2a8ff; }   /* funciones */
+    .st  { color: #a5d6ff; }   /* strings */
+    .cm  { color: #8b949e; font-style: italic; } /* comentarios */
+    .nm  { color: #79c0ff; }   /* números */
+    .op  { color: #ff7b72; }   /* operadores */
+    .bi  { color: #ffa657; }   /* builtins */
+
+    /* ── tip card ── */
+    .tip {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: rgba(41,182,246,.07);
+      border: 1px solid rgba(41,182,246,.2);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .tip-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+    .tip p { font-size: .93rem; color: #90caf9; line-height: 1.6; }
+    .tip p strong { color: var(--accent); }
+
+    /* ───── FOOTER ───── */
+    footer {
+      background: linear-gradient(180deg, #050e1a 0%, #091525 100%);
+      border-top: 1px solid rgba(66,165,245,.18);
+      padding: 40px 40px 28px; text-align: center;
+    }
+    .footer-inner { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .footer-school {
+      font-family: 'Orbitron', sans-serif; font-size: .8rem; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase; color: var(--accent);
+    }
+    .footer-specialty { font-size: .95rem; font-weight: 600; letter-spacing: .15em; color: var(--sky-5); }
+    .footer-author { font-size: .88rem; color: rgba(144,202,249,.6); letter-spacing: .1em; margin-top: 4px; }
+    .footer-line { width: 50px; height: 1px; background: rgba(66,165,245,.3); margin: 10px auto 0; }
+
+    @media (max-width: 600px) {
+      .content { padding: 40px 16px 60px; gap: 36px; }
+      pre { font-size: .8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <p class="hero-badge">Unidad 06 · Cultura Digital 2</p>
+      <h1 class="hero-title">Conceptos Generales<br>de Python</h1>
+      <div class="divider"></div>
+      <p class="hero-sub">
+        Aprende los fundamentos del lenguaje de programación más popular del mundo:
+        variables, tipos de datos, estructuras de control, funciones y más.
+      </p>
+      <a href="index.html" class="btn-back">
+        ← Regresar al portafolio
+      </a>
+    </div>
+  </header>
+
+  <!-- CONTENIDO -->
+  <main class="content">
+
+    <!-- 1. ¿Qué es Python? -->
+    <section class="concept-block">
+      <div class="concept-header">
+        <span class="concept-icon">🐍</span>
+        <div class="concept-header-text">
+          <p class="concept-tag">Concepto 01</p>
+          <h2 class="concept-title">¿Qué es Python?</h2>
+        </div>
+      </div>
+      <div class="concept-body">
+        <p class="concept-desc">
+          Python es un lenguaje de programación <strong>interpretado, de alto nivel y de propósito general</strong>.
+          Fue creado por <strong>Guido van Rossum</strong> en 1991. Su filosofía hace énfasis en una sintaxis
+          que favorezca un código <strong>legible y limpio</strong>. Es uno de los lenguajes más usados en
+          inteligencia artificial, ciencia de datos y desarrollo web.
+        </p>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Python</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+<pre><span class="cm"># Mi primer programa en Python</span>
+<span class="bi">print</span>(<span class="st">"¡Hola, mundo!"</span>)
+
+<span class="cm"># Python no necesita llaves {} ni punto y coma ;</span>
+<span class="cm"># la indentación (espacios) define los bloques</span></pre>
+        </div>
+        <div class="tip">
+          <span class="tip-icon">💡</span>
+          <p><strong>Tip:</strong> Python usa la <strong>indentación</strong> (4 espacios o 1 tabulación) para definir bloques de código, en lugar de llaves como en otros lenguajes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Variables y tipos de datos -->
+    <section class="concept-block">
+      <div class="concept-header">
+        <span class="concept-icon">📦</span>
+        <div class="concept-header-text">
+          <p class="concept-tag">Concepto 02</p>
+          <h2 class="concept-title">Variables y Tipos de Datos</h2>
+        </div>
+      </div>
+      <div class="concept-body">
+        <p class="concept-desc">
+          Una <strong>variable</strong> es un espacio en memoria donde guardamos un valor.
+          En Python <strong>no necesitas declarar el tipo</strong>, el lenguaje lo detecta automáticamente.
+          Los tipos más comunes son: <strong>int</strong> (entero), <strong>float</strong> (decimal),
+          <strong>str</strong> (texto), <strong>bool</strong> (verdadero/falso) y <strong>list</strong> (lista).
+        </p>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Python – Variables</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+<pre><span class="cm"># Tipos de datos básicos</span>
+nombre   = <span class="st">"Samuel"</span>          <span class="cm"># str  → texto</span>
+edad     = <span class="nm">17</span>                <span class="cm"># int  → número entero</span>
+promedio = <span class="nm">9.5</span>               <span class="cm"># float → número decimal</span>
+activo   = <span class="kw">True</span>              <span class="cm"># bool → verdadero / falso</span>
+
+<span class="cm"># Mostrar el tipo de una variable</span>
+<span class="bi">print</span>(<span class="bi">type</span>(nombre))   <span class="cm"># &lt;class 'str'&gt;</span>
+<span class="bi">print</span>(<span class="bi">type</span>(edad))     <span class="cm"># &lt;class 'int'&gt;</span>
+
+<span class="cm"># Listas: colección ordenada de valores</span>
+materias = [<span class="st">"Matemáticas"</span>, <span class="st">"Python"</span>, <span class="st">"Física"</span>]
+<span class="bi">print</span>(materias[<span class="nm">0</span>])   <span class="cm"># Matemáticas  (índice empieza en 0)</span></pre>
+        </div>
+        <div class="tip">
+          <span class="tip-icon">💡</span>
+          <p>Puedes usar <strong>f-strings</strong> para insertar variables dentro de un texto:<br>
+          <code style="color:#ffa657">f"Hola, {nombre}. Tienes {edad} años."</code></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Operadores -->
+    <section class="concept-block">
+      <div class="concept-header">
+        <span class="concept-icon">➗</span>
+        <div class="concept-header-text">
+          <p class="concept-tag">Concepto 03</p>
+          <h2 class="concept-title">Operadores Aritméticos y Lógicos</h2>
+        </div>
+      </div>
+      <div class="concept-body">
+        <p class="concept-desc">
+          Python incluye operadores para realizar cálculos matemáticos y comparaciones lógicas.
+          El operador <strong>//</strong> hace <em>división entera</em>, y <strong>**</strong> eleva a una potencia.
+        </p>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Python – Operadores</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+<pre>a, b = <span class="nm">10</span>, <span class="nm">3</span>
+
+<span class="bi">print</span>(a <span class="op">+</span> b)   <span class="cm"># 13  → suma</span>
+<span class="bi">print</span>(a <span class="op">-</span> b)   <span class="cm"># 7   → resta</span>
+<span class="bi">print</span>(a <span class="op">*</span> b)   <span class="cm"># 30  → multiplicación</span>
+<span class="bi">print</span>(a <span class="op">/</span> b)   <span class="cm"># 3.33 → división</span>
+<span class="bi">print</span>(a <span class="op">//</span> b)  <span class="cm"># 3   → división entera</span>
+<span class="bi">print</span>(a <span class="op">%</span> b)   <span class="cm"># 1   → módulo (residuo)</span>
+<span class="bi">print</span>(a <span class="op">**</span> b)  <span class="cm"># 1000 → potencia (10³)</span>
+
+<span class="cm"># Operadores lógicos</span>
+<span class="bi">print</span>(<span class="nm">5</span> <span class="op">&gt;</span> <span class="nm">3</span> <span class="kw">and</span> <span class="nm">2</span> <span class="op">&lt;</span> <span class="nm">4</span>)  <span class="cm"># True</span>
+<span class="bi">print</span>(<span class="nm">5</span> <span class="op">==</span> <span class="nm">5</span> <span class="kw">or</span> <span class="nm">1</span> <span class="op">==</span> <span class="nm">0</span>) <span class="cm"># True</span>
+<span class="bi">print</span>(<span class="kw">not</span> <span class="kw">True</span>)            <span class="cm"># False</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Condicionales -->
+    <section class="concept-block">
+      <div class="concept-header">
+        <span class="concept-icon">🔀</span>
+        <div class="concept-header-text">
+          <p class="concept-tag">Concepto 04</p>
+          <h2 class="concept-title">Condicionales: if / elif / else</h2>
+        </div>
+      </div>
+      <div class="concept-body">
+        <p class="concept-desc">
+          Los <strong>condicionales</strong> permiten que el programa tome decisiones según una condición.
+          Se usa <strong>if</strong> para la condición principal, <strong>elif</strong> para condiciones adicionales
+          y <strong>else</strong> si ninguna condición se cumple.
+        </p>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Python – Condicionales</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+<pre>calificacion = <span class="nm">85</span>
+
+<span class="kw">if</span> calificacion <span class="op">&gt;=</span> <span class="nm">90</span>:
+    <span class="bi">print</span>(<span class="st">"Excelente 🏆"</span>)
+<span class="kw">elif</span> calificacion <span class="op">&gt;=</span> <span class="nm">70</span>:
+    <span class="bi">print</span>(<span class="st">"Aprobado ✅"</span>)
+<span class="kw">elif</span> calificacion <span class="op">&gt;=</span> <span class="nm">60</span>:
+    <span class="bi">print</span>(<span class="st">"Suficiente ⚠️"</span>)
+<span class="kw">else</span>:
+    <span class="bi">print</span>(<span class="st">"Reprobado ❌"</span>)
+
+<span class="cm"># Salida: Aprobado ✅</span></pre>
+        </div>
+        <div class="tip">
+          <span class="tip-icon">⚠️</span>
+          <p>Los dos puntos <strong>:</strong> al final de <code style="color:#ffa657">if</code>, <code style="color:#ffa657">elif</code> y <code style="color:#ffa657">else</code> son <strong>obligatorios</strong>. Todo el bloque interior debe estar indentado.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Ciclos -->
+    <section class="concept-block">
+      <div class="concept-header">
+        <span class="concept-icon">🔁</span>
+        <div class="concept-header-text">
+          <p class="concept-tag">Concepto 05</p>
+          <h2 class="concept-title">Ciclos: for y while</h2>
+        </div>
+      </div>
+      <div class="concept-body">
+        <p class="concept-desc">
+          Los <strong>ciclos o bucles</strong> repiten un bloque de código varias veces.
+          <strong>for</strong> se usa cuando sabes cuántas veces repetir, y
+          <strong>while</strong> cuando la repetición depende de una condición.
+        </p>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Python – Ciclo for</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+<pre><span class="cm"># Iterar una lista</span>
+frutas = [<span class="st">"manzana"</span>, <span class="st">"pera"</span>, <span class="st">"mango"</span>]
+
+<span class="kw">for</span> fruta <span class="kw">in</span> frutas:
+    <span class="bi">print</span>(<span class="st">f"Me gusta la </span>{fruta}<span class="st">"</span>)
+
+<span class="cm"># range() genera una secuencia de números</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="bi">range</span>(<span class="nm">1</span>, <span class="nm">6</span>):    <span class="cm"># del 1 al 5</span>
+    <span class="bi">print</span>(<span class="st">f"Número: </span>{i}<span class="st">"</span>)</pre>
+        </div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Python – Ciclo while</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+<pre><span class="cm"># while repite mientras la condición sea True</span>
+contador = <span class="nm">0</span>
+
+<span class="kw">while</span> contador <span class="op">&lt;</span> <span class="nm">5</span>:
+    <span class="bi">print</span>(<span class="st">f"Contador: </span>{contador}<span class="st">"</span>)
+    contador <span class="op">+=</span> <span class="nm">1</span>    <span class="cm"># equivale a: contador = contador + 1</span>
+
+<span class="bi">print</span>(<span class="st">"¡Ciclo terminado!"</span>)</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Funciones -->
+    <section class="concept-block">
+      <div class="concept-header">
+        <span class="concept-icon">⚙️</span>
+        <div class="concept-header-text">
+          <p class="concept-tag">Concepto 06</p>
+          <h2 class="concept-title">Funciones</h2>
+        </div>
+      </div>
+      <div class="concept-body">
+        <p class="concept-desc">
+          Una <strong>función</strong> es un bloque de código reutilizable que realiza una tarea específica.
+          Se define con la palabra clave <strong>def</strong>, puede recibir <strong>parámetros</strong>
+          y devolver un resultado con <strong>return</strong>.
+        </p>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Python – Funciones</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+<pre><span class="cm"># Definir una función</span>
+<span class="kw">def</span> <span class="fn">saludar</span>(nombre):
+    <span class="kw">return</span> <span class="st">f"Hola, </span>{nombre}<span class="st">. ¡Bienvenido a Python!"</span>
+
+<span class="cm"># Llamar a la función</span>
+mensaje = <span class="fn">saludar</span>(<span class="st">"Samuel"</span>)
+<span class="bi">print</span>(mensaje)
+<span class="cm"># Hola, Samuel. ¡Bienvenido a Python!</span>
+
+<span class="cm"># Función con múltiples parámetros y valor por defecto</span>
+<span class="kw">def</span> <span class="fn">calcular_area</span>(base, altura<span class="op">=</span><span class="nm">10</span>):
+    area = base <span class="op">*</span> altura <span class="op">/</span> <span class="nm">2</span>
+    <span class="kw">return</span> area
+
+<span class="bi">print</span>(<span class="fn">calcular_area</span>(<span class="nm">6</span>))      <span class="cm"># 30.0  (usa altura=10 por defecto)</span>
+<span class="bi">print</span>(<span class="fn">calcular_area</span>(<span class="nm">6</span>, <span class="nm">4</span>))   <span class="cm"># 12.0</span></pre>
+        </div>
+        <div class="tip">
+          <span class="tip-icon">💡</span>
+          <p>Las funciones hacen tu código <strong>modular y reutilizable</strong>. En lugar de copiar el mismo código varias veces, llamas a la función cuantas veces necesites.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Ejemplo integrador -->
+    <section class="concept-block">
+      <div class="concept-header">
+        <span class="concept-icon">🚀</span>
+        <div class="concept-header-text">
+          <p class="concept-tag">Ejemplo Integrador</p>
+          <h2 class="concept-title">Programa Completo: Calculadora de Promedio</h2>
+        </div>
+      </div>
+      <div class="concept-body">
+        <p class="concept-desc">
+          Este programa combina <strong>variables, listas, ciclos, condicionales y funciones</strong>
+          para calcular el promedio de calificaciones y mostrar si el alumno aprobó o no.
+        </p>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Python – Programa Completo</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+<pre><span class="cm"># ── Calculadora de Promedio ──────────────────</span>
+
+<span class="kw">def</span> <span class="fn">calcular_promedio</span>(calificaciones):
+    <span class="st">"""Recibe una lista y devuelve el promedio."""</span>
+    total = <span class="nm">0</span>
+    <span class="kw">for</span> cal <span class="kw">in</span> calificaciones:
+        total <span class="op">+=</span> cal
+    <span class="kw">return</span> total <span class="op">/</span> <span class="bi">len</span>(calificaciones)
+
+<span class="kw">def</span> <span class="fn">verificar_estado</span>(promedio):
+    <span class="st">"""Determina si el alumno aprobó."""</span>
+    <span class="kw">if</span> promedio <span class="op">&gt;=</span> <span class="nm">70</span>:
+        <span class="kw">return</span> <span class="st">"✅ APROBADO"</span>
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="st">"❌ REPROBADO"</span>
+
+<span class="cm"># Datos del alumno</span>
+alumno = <span class="st">"Samuel"</span>
+notas  = [<span class="nm">85</span>, <span class="nm">90</span>, <span class="nm">78</span>, <span class="nm">92</span>, <span class="nm">88</span>]
+
+<span class="cm"># Calcular y mostrar resultados</span>
+promedio = <span class="fn">calcular_promedio</span>(notas)
+estado   = <span class="fn">verificar_estado</span>(promedio)
+
+<span class="bi">print</span>(<span class="st">f"Alumno : </span>{alumno}<span class="st">"</span>)
+<span class="bi">print</span>(<span class="st">f"Notas  : </span>{notas}<span class="st">"</span>)
+<span class="bi">print</span>(<span class="st">f"Promedio: </span>{promedio:.1f}<span class="st">"</span>)
+<span class="bi">print</span>(<span class="st">f"Estado : </span>{estado}<span class="st">"</span>)
+
+<span class="cm"># Salida:
+# Alumno : Samuel
+# Notas  : [85, 90, 78, 92, 88]
+# Promedio: 86.6
+# Estado : ✅ APROBADO</span></pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-school">Centro de Bachillerato Tecnológico Industrial y de Servicios 144</p>
+      <p class="footer-specialty">Especialidad: Inteligencia Artificial</p>
+      <p class="footer-author">Samuel Husai Lopez Ramos</p>
+      <div class="footer-line"></div>
+      <p class="footer-author" style="margin-top:8px;opacity:.75;">Profesor: Jordy Chirino Balcazar</p>
+    </div>
+  </footer>
+
+</body>
+</html>

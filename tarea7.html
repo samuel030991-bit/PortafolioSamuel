@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Componentes del Arduino – Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sky-1: #0a1628;
+      --sky-2: #0e2a4a;
+      --sky-3: #1565c0;
+      --sky-4: #42a5f5;
+      --sky-5: #90caf9;
+      --sky-6: #e3f2fd;
+      --accent: #29b6f6;
+      --accent-glow: #4fc3f7;
+      --white: #ffffff;
+      --container-bg: #0a0a0a;
+      --ard-teal: #00979C;
+      --ard-light: #62AEB2;
+    }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: var(--container-bg);
+      color: var(--white);
+      min-height: 100vh;
+    }
+
+    /* ───── HERO ───── */
+    .hero {
+      background: linear-gradient(160deg, #021a1b 0%, #043c3e 30%, var(--ard-teal) 80%, var(--ard-light) 100%);
+      min-height: 38vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 60px 20px 50px;
+      text-align: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,151,156,.3) 0%, transparent 70%);
+      top: -80px; right: -80px;
+      animation: pulse 6s ease-in-out infinite;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(98,174,178,.2) 0%, transparent 70%);
+      bottom: -50px; left: -50px;
+      animation: pulse 8s ease-in-out infinite reverse;
+    }
+    @keyframes pulse {
+      0%,100% { transform: scale(1); opacity: .7; }
+      50%      { transform: scale(1.15); opacity: 1; }
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,151,156,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,151,156,.08) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 2; }
+
+    .hero-badge {
+      font-size: .8rem; font-weight: 600; letter-spacing: .3em;
+      text-transform: uppercase; color: var(--ard-light);
+      margin-bottom: 10px; opacity: .9;
+    }
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 5vw, 3.5rem);
+      font-weight: 900; line-height: 1.1;
+      color: var(--white);
+      text-shadow: 0 0 20px rgba(0,151,156,.7), 0 0 60px rgba(0,151,156,.3);
+      letter-spacing: .05em; margin-bottom: 14px;
+    }
+    .hero-sub {
+      font-size: clamp(.95rem, 2.5vw, 1.2rem); font-weight: 400;
+      color: rgba(255,255,255,.7); max-width: 560px; margin: 0 auto 20px;
+      line-height: 1.6;
+    }
+    .divider {
+      width: 80px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--ard-light), transparent);
+      margin: 0 auto 18px;
+    }
+
+    /* ── botón regresar ── */
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; color: rgba(255,255,255,.8);
+      font-size: .9rem; font-weight: 600; letter-spacing: .1em;
+      border: 1px solid rgba(98,174,178,.4);
+      padding: 9px 20px; border-radius: 50px;
+      transition: all .3s ease; backdrop-filter: blur(6px);
+      background: rgba(0,151,156,.2);
+      margin-top: 6px;
+    }
+    .btn-back:hover {
+      background: rgba(0,151,156,.4); border-color: var(--ard-light);
+      color: var(--white); box-shadow: 0 0 16px rgba(0,151,156,.5);
+      transform: translateY(-2px);
+    }
+
+    /* ───── CONTENIDO ───── */
+    .content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    .section-label {
+      font-family: 'Orbitron', sans-serif; font-size: .8rem; font-weight: 700;
+      letter-spacing: .3em; text-transform: uppercase; color: var(--ard-teal);
+      text-align: center; margin-bottom: 40px; opacity: .85;
+    }
+
+    /* ── Grid de componentes ── */
+    .components-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    @media (max-width: 600px) {
+      .components-grid { grid-template-columns: 1fr; }
+    }
+
+    .comp-card {
+      background: #0f1f21;
+      border: 1px solid rgba(0,151,156,.2);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .comp-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 36px rgba(0,151,156,.2);
+    }
+
+    .comp-thumb {
+      height: 130px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .comp-thumb svg { width: 100%; height: 100%; }
+
+    .comp-body {
+      padding: 18px 20px 22px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .comp-tag {
+      font-size: .7rem; font-weight: 700; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--ard-teal);
+    }
+    .comp-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: .9rem; font-weight: 700; color: var(--white);
+    }
+    .comp-desc {
+      font-size: .93rem; color: #90a4ae; line-height: 1.6;
+    }
+    .comp-desc strong { color: var(--ard-light); }
+
+    /* ── Sección de pinout ── */
+    .pinout-section {
+      background: #0f1f21;
+      border: 1px solid rgba(0,151,156,.2);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 48px;
+    }
+    .pinout-header {
+      display: flex; align-items: center; gap: 14px;
+      padding: 20px 24px;
+      background: linear-gradient(90deg, rgba(0,151,156,.25) 0%, rgba(0,151,156,.05) 100%);
+      border-bottom: 1px solid rgba(0,151,156,.15);
+    }
+    .pinout-icon { font-size: 1.8rem; }
+    .pinout-tag {
+      font-size: .7rem; font-weight: 700; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--ard-teal); margin-bottom: 3px;
+    }
+    .pinout-title {
+      font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 700; color: var(--white);
+    }
+    .pinout-body { padding: 22px 24px 26px; }
+    .pinout-desc {
+      font-size: .97rem; color: #90a4ae; line-height: 1.7; margin-bottom: 20px;
+    }
+    .pinout-desc strong { color: var(--ard-light); }
+
+    /* tabla de pines */
+    .pin-table {
+      width: 100%; border-collapse: collapse;
+      font-size: .9rem;
+    }
+    .pin-table th {
+      background: rgba(0,151,156,.2);
+      color: var(--ard-light); font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      font-size: .78rem; padding: 10px 14px;
+      text-align: left; border-bottom: 1px solid rgba(0,151,156,.2);
+    }
+    .pin-table td {
+      padding: 10px 14px; color: #cfd8dc;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+    .pin-table tr:hover td { background: rgba(0,151,156,.08); }
+    .pin-table tr:last-child td { border-bottom: none; }
+    .badge-pin {
+      display: inline-block; padding: 2px 9px;
+      border-radius: 4px; font-size: .77rem; font-weight: 700;
+    }
+    .badge-power  { background: rgba(229,57,53,.2);  color: #ef9a9a; }
+    .badge-digital{ background: rgba(0,151,156,.2);  color: var(--ard-light); }
+    .badge-analog { background: rgba(255,179,0,.15); color: #ffe082; }
+    .badge-gnd    { background: rgba(120,120,120,.2);color: #b0bec5; }
+
+    /* ── tip / dato ── */
+    .tip {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: rgba(0,151,156,.07);
+      border: 1px solid rgba(0,151,156,.2);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 16px;
+    }
+    .tip-icon { font-size: 1.2rem; flex-shrink: 0; }
+    .tip p { font-size: .93rem; color: var(--ard-light); line-height: 1.6; }
+    .tip p strong { color: #e0f7fa; }
+
+    /* ── código Arduino ── */
+    .code-block {
+      background: #050f10;
+      border: 1px solid rgba(0,151,156,.2);
+      border-left: 3px solid var(--ard-teal);
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+    .code-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 16px;
+      background: rgba(0,151,156,.08);
+      border-bottom: 1px solid rgba(0,151,156,.12);
+    }
+    .code-lang {
+      font-size: .72rem; font-weight: 700; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--ard-teal);
+    }
+    .code-dots { display: flex; gap: 6px; }
+    .code-dots span { width: 10px; height: 10px; border-radius: 50%; }
+    .code-dots span:nth-child(1) { background: #ff5f57; }
+    .code-dots span:nth-child(2) { background: #febc2e; }
+    .code-dots span:nth-child(3) { background: #28c840; }
+    pre {
+      margin: 0; padding: 18px 20px;
+      font-family: 'Fira Code', 'Courier New', monospace;
+      font-size: .87rem; line-height: 1.65; color: #e6edf3;
+      white-space: pre; tab-size: 2;
+    }
+    .kw  { color: #ff7b72; }
+    .fn  { color: #d2a8ff; }
+    .st  { color: #a5d6ff; }
+    .cm  { color: #8b949e; font-style: italic; }
+    .nm  { color: #79c0ff; }
+    .tp  { color: #ffa657; }
+
+    /* ───── FOOTER ───── */
+    footer {
+      background: linear-gradient(180deg, #050e1a 0%, #091525 100%);
+      border-top: 1px solid rgba(0,151,156,.2);
+      padding: 40px 40px 28px; text-align: center;
+    }
+    .footer-inner { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .footer-school {
+      font-family: 'Orbitron', sans-serif; font-size: .8rem; font-weight: 700;
+      letter-spacing: .2em; text-transform: uppercase; color: var(--ard-teal);
+    }
+    .footer-specialty { font-size: .95rem; font-weight: 600; letter-spacing: .15em; color: var(--ard-light); }
+    .footer-author { font-size: .88rem; color: rgba(98,174,178,.6); letter-spacing: .1em; margin-top: 4px; }
+    .footer-line { width: 50px; height: 1px; background: rgba(0,151,156,.3); margin: 10px auto 0; }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <p class="hero-badge">Unidad 07 · Cultura Digital 2</p>
+      <h1 class="hero-title">Componentes<br>del Arduino</h1>
+      <div class="divider"></div>
+      <p class="hero-sub">
+        Conoce las partes físicas de la placa Arduino UNO, qué hace cada componente
+        y cómo se conectan sensores, actuadores y periféricos.
+      </p>
+      <a href="index.html" class="btn-back">← Regresar al portafolio</a>
+    </div>
+  </header>
+
+  <!-- CONTENIDO -->
+  <main class="content">
+    <p class="section-label">Componentes principales · Arduino UNO R3</p>
+
+    <!-- Grid de componentes -->
+    <div class="components-grid">
+
+      <!-- Microcontrolador -->
+      <div class="comp-card">
+        <div class="comp-thumb" style="background: linear-gradient(135deg,#012b2d,#025357);">
+          <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg">
+            <rect x="80" y="20" width="120" height="90" rx="4" fill="#1a3a3c" stroke="#00979C" stroke-width="2"/>
+            <rect x="90" y="30" width="100" height="70" rx="2" fill="#0a2022" stroke="#62AEB2" stroke-width="1.2"/>
+            <text x="140" y="68" text-anchor="middle" fill="#00979C" font-size="9" font-family="monospace" letter-spacing="1">ATmega328P</text>
+            <text x="140" y="80" text-anchor="middle" fill="rgba(98,174,178,.6)" font-size="7" font-family="monospace">MICROCONTROLADOR</text>
+            <!-- pines -->
+            <rect x="75" y="36" width="8" height="4" rx="1" fill="#62AEB2"/>
+            <rect x="75" y="48" width="8" height="4" rx="1" fill="#62AEB2"/>
+            <rect x="75" y="60" width="8" height="4" rx="1" fill="#62AEB2"/>
+            <rect x="75" y="72" width="8" height="4" rx="1" fill="#62AEB2"/>
+            <rect x="197" y="36" width="8" height="4" rx="1" fill="#62AEB2"/>
+            <rect x="197" y="48" width="8" height="4" rx="1" fill="#62AEB2"/>
+            <rect x="197" y="60" width="8" height="4" rx="1" fill="#62AEB2"/>
+            <rect x="197" y="72" width="8" height="4" rx="1" fill="#62AEB2"/>
+          </svg>
+        </div>
+        <div class="comp-body">
+          <span class="comp-tag">Componente 01</span>
+          <h3 class="comp-name">Microcontrolador ATmega328P</h3>
+          <p class="comp-desc">Es el <strong>cerebro del Arduino</strong>. Ejecuta el código que programas. Trabaja a 16 MHz, tiene 32 KB de memoria Flash y 2 KB de SRAM.</p>
+        </div>
+      </div>
+
+      <!-- Puerto USB -->
+      <div class="comp-card">
+        <div class="comp-thumb" style="background: linear-gradient(135deg,#0a1a2e,#1a3a6e);">
+          <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg">
+            <rect x="95" y="35" width="90" height="55" rx="6" fill="#0d2244" stroke="#42a5f5" stroke-width="2"/>
+            <rect x="108" y="48" width="64" height="30" rx="3" fill="#091530"/>
+            <text x="140" y="68" text-anchor="middle" fill="#42a5f5" font-size="11" font-family="monospace">USB B</text>
+            <!-- cable -->
+            <line x1="140" y1="90" x2="140" y2="112" stroke="#42a5f5" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="140" cy="118" r="6" fill="none" stroke="#42a5f5" stroke-width="2"/>
+            <!-- símbolo usb -->
+            <text x="140" y="28" text-anchor="middle" fill="rgba(66,165,245,.7)" font-size="13" font-family="sans-serif">⌨</text>
+          </svg>
+        </div>
+        <div class="comp-body">
+          <span class="comp-tag">Componente 02</span>
+          <h3 class="comp-name">Puerto USB Tipo-B</h3>
+          <p class="comp-desc">Conecta el Arduino a la computadora. Sirve para <strong>subir el código</strong> (sketch) y también para alimentar la placa con 5 V.</p>
+        </div>
+      </div>
+
+      <!-- Pines digitales -->
+      <div class="comp-card">
+        <div class="comp-thumb" style="background: linear-gradient(135deg,#011a10,#014d25);">
+          <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg">
+            <!-- fila de pines -->
+            <rect x="30" y="55" width="220" height="20" rx="3" fill="#012a14" stroke="#4caf50" stroke-width="1.5"/>
+            <!-- pins individuales -->
+            <rect x="38"  y="38" width="10" height="20" rx="2" fill="#66bb6a"/>
+            <rect x="55"  y="38" width="10" height="20" rx="2" fill="#66bb6a"/>
+            <rect x="72"  y="38" width="10" height="20" rx="2" fill="#66bb6a"/>
+            <rect x="89"  y="38" width="10" height="20" rx="2" fill="#66bb6a"/>
+            <rect x="106" y="38" width="10" height="20" rx="2" fill="#66bb6a"/>
+            <rect x="123" y="38" width="10" height="20" rx="2" fill="#a5d6a7"/>
+            <rect x="140" y="38" width="10" height="20" rx="2" fill="#a5d6a7"/>
+            <rect x="157" y="38" width="10" height="20" rx="2" fill="#a5d6a7"/>
+            <rect x="174" y="38" width="10" height="20" rx="2" fill="#66bb6a"/>
+            <rect x="191" y="38" width="10" height="20" rx="2" fill="#66bb6a"/>
+            <rect x="208" y="38" width="10" height="20" rx="2" fill="#66bb6a"/>
+            <rect x="225" y="38" width="10" height="20" rx="2" fill="#66bb6a"/>
+            <!-- etiquetas -->
+            <text x="43"  y="88" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="7" font-family="monospace">0</text>
+            <text x="60"  y="88" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="7" font-family="monospace">1</text>
+            <text x="77"  y="88" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="7" font-family="monospace">2</text>
+            <text x="94"  y="88" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="7" font-family="monospace">3</text>
+            <text x="111" y="88" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="7" font-family="monospace">4</text>
+            <text x="128" y="88" text-anchor="middle" fill="rgba(165,212,167,.8)" font-size="7" font-family="monospace">~5</text>
+            <text x="145" y="88" text-anchor="middle" fill="rgba(165,212,167,.8)" font-size="7" font-family="monospace">~6</text>
+            <text x="162" y="88" text-anchor="middle" fill="rgba(165,212,167,.8)" font-size="7" font-family="monospace">~7</text>
+            <text x="179" y="88" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="7" font-family="monospace">8</text>
+            <text x="196" y="88" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="7" font-family="monospace">9</text>
+            <text x="213" y="88" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="7" font-family="monospace">10</text>
+            <text x="230" y="88" text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="7" font-family="monospace">11</text>
+          </svg>
+        </div>
+        <div class="comp-body">
+          <span class="comp-tag">Componente 03</span>
+          <h3 class="comp-name">Pines Digitales (0–13)</h3>
+          <p class="comp-desc">Son 14 pines que trabajan como <strong>entrada o salida</strong>. Los marcados con <strong>~</strong> soportan PWM (señal analógica simulada). Se usan para LEDs, botones, motores, etc.</p>
+        </div>
+      </div>
+
+      <!-- Pines analógicos -->
+      <div class="comp-card">
+        <div class="comp-thumb" style="background: linear-gradient(135deg,#1a1200,#4d3800);">
+          <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg">
+            <!-- onda senoidal -->
+            <path d="M30 65 Q50 30 70 65 Q90 100 110 65 Q130 30 150 65 Q170 100 190 65 Q210 30 230 65 Q250 100 270 65"
+                  fill="none" stroke="#FFD43B" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- pines -->
+            <rect x="50" y="55" width="10" height="30" rx="2" fill="#FFD43B" opacity=".85"/>
+            <rect x="90" y="55" width="10" height="30" rx="2" fill="#FFD43B" opacity=".85"/>
+            <rect x="130" y="55" width="10" height="30" rx="2" fill="#FFD43B" opacity=".85"/>
+            <rect x="170" y="55" width="10" height="30" rx="2" fill="#FFD43B" opacity=".7"/>
+            <rect x="210" y="55" width="10" height="30" rx="2" fill="#FFD43B" opacity=".6"/>
+            <!-- etiquetas -->
+            <text x="55"  y="100" text-anchor="middle" fill="rgba(255,212,59,.7)" font-size="8" font-family="monospace">A0</text>
+            <text x="95"  y="100" text-anchor="middle" fill="rgba(255,212,59,.7)" font-size="8" font-family="monospace">A1</text>
+            <text x="135" y="100" text-anchor="middle" fill="rgba(255,212,59,.7)" font-size="8" font-family="monospace">A2</text>
+            <text x="175" y="100" text-anchor="middle" fill="rgba(255,212,59,.7)" font-size="8" font-family="monospace">A3</text>
+            <text x="215" y="100" text-anchor="middle" fill="rgba(255,212,59,.7)" font-size="8" font-family="monospace">A4</text>
+          </svg>
+        </div>
+        <div class="comp-body">
+          <span class="comp-tag">Componente 04</span>
+          <h3 class="comp-name">Pines Analógicos (A0–A5)</h3>
+          <p class="comp-desc">Leen señales analógicas del mundo real (temperatura, luz, sonido). Convierten voltajes de 0–5 V en un número de <strong>0 a 1023</strong> gracias al convertidor ADC de 10 bits.</p>
+        </div>
+      </div>
+
+      <!-- Alimentación -->
+      <div class="comp-card">
+        <div class="comp-thumb" style="background: linear-gradient(135deg,#1a0505,#5c1010);">
+          <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg">
+            <!-- conector barril -->
+            <ellipse cx="80" cy="65" rx="35" ry="35" fill="#2a0808" stroke="#ef5350" stroke-width="2"/>
+            <ellipse cx="80" cy="65" rx="22" ry="22" fill="#1a0505" stroke="#ef9a9a" stroke-width="1.5"/>
+            <circle cx="80" cy="65" r="8" fill="#ef5350"/>
+            <!-- rayo -->
+            <text x="165" y="78" text-anchor="middle" fill="#FFD43B" font-size="48" font-family="sans-serif">⚡</text>
+            <!-- labels -->
+            <text x="80"  y="114" text-anchor="middle" fill="rgba(239,83,80,.7)"  font-size="8" font-family="monospace">7-12 V DC</text>
+            <text x="170" y="114" text-anchor="middle" fill="rgba(255,212,59,.7)" font-size="8" font-family="monospace">REGULADO</text>
+          </svg>
+        </div>
+        <div class="comp-body">
+          <span class="comp-tag">Componente 05</span>
+          <h3 class="comp-name">Conector de Alimentación</h3>
+          <p class="comp-desc">Conector tipo barril que acepta de <strong>7 a 12 V DC</strong> externos. El regulador de voltaje interno convierte la entrada a <strong>5 V y 3.3 V</strong> estables para la placa.</p>
+        </div>
+      </div>
+
+      <!-- LED integrado -->
+      <div class="comp-card">
+        <div class="comp-thumb" style="background: linear-gradient(135deg,#0a0a1a,#1a1a4a);">
+          <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg">
+            <!-- LED encendido -->
+            <circle cx="140" cy="55" r="28" fill="#1a1a3a" stroke="#42a5f5" stroke-width="2"/>
+            <circle cx="140" cy="55" r="18" fill="#0d2244" stroke="#90caf9" stroke-width="1.5"/>
+            <circle cx="140" cy="55" r="9" fill="#42a5f5" opacity=".9"/>
+            <!-- destellos -->
+            <line x1="140" y1="18" x2="140" y2="10" stroke="#90caf9" stroke-width="2" stroke-linecap="round"/>
+            <line x1="163" y1="32" x2="169" y2="26" stroke="#90caf9" stroke-width="2" stroke-linecap="round"/>
+            <line x1="176" y1="55" x2="184" y2="55" stroke="#90caf9" stroke-width="2" stroke-linecap="round"/>
+            <line x1="163" y1="78" x2="169" y2="84" stroke="#90caf9" stroke-width="2" stroke-linecap="round"/>
+            <line x1="117" y1="32" x2="111" y2="26" stroke="#90caf9" stroke-width="2" stroke-linecap="round"/>
+            <!-- etiqueta pin 13 -->
+            <text x="140" y="105" text-anchor="middle" fill="rgba(144,202,249,.7)" font-size="9" font-family="monospace">PIN 13 · L</text>
+          </svg>
+        </div>
+        <div class="comp-body">
+          <span class="comp-tag">Componente 06</span>
+          <h3 class="comp-name">LED Integrado (Pin 13)</h3>
+          <p class="comp-desc">LED soldado directamente en la placa conectado al pin digital 13. Es ideal para <strong>pruebas rápidas</strong> sin necesitar componentes externos. Muchos sketches de prueba lo usan.</p>
+        </div>
+      </div>
+
+      <!-- Cristal oscilador -->
+      <div class="comp-card">
+        <div class="comp-thumb" style="background: linear-gradient(135deg,#0f0f2a,#252550);">
+          <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg">
+            <!-- cristal -->
+            <rect x="105" y="30" width="70" height="70" rx="8" fill="#1a1a3a" stroke="#9575cd" stroke-width="2"/>
+            <rect x="120" y="45" width="40" height="40" rx="4" fill="#0d0d22"/>
+            <!-- onda cuadrada frecuencia -->
+            <path d="M30 65 L50 65 L50 45 L70 45 L70 65 L90 65 L90 45 L110 45" fill="none" stroke="#9575cd" stroke-width="2" stroke-linecap="square"/>
+            <path d="M170 45 L190 45 L190 65 L210 65 L210 45 L230 45 L230 65 L250 65" fill="none" stroke="#9575cd" stroke-width="2" stroke-linecap="square"/>
+            <text x="140" y="70" text-anchor="middle" fill="#b39ddb" font-size="8" font-family="monospace">16 MHz</text>
+          </svg>
+        </div>
+        <div class="comp-body">
+          <span class="comp-tag">Componente 07</span>
+          <h3 class="comp-name">Cristal Oscilador (16 MHz)</h3>
+          <p class="comp-desc">Genera el <strong>reloj del sistema</strong> a 16 millones de ciclos por segundo. Es la referencia de tiempo que sincroniza todas las operaciones del microcontrolador.</p>
+        </div>
+      </div>
+
+      <!-- Botón Reset -->
+      <div class="comp-card">
+        <div class="comp-thumb" style="background: linear-gradient(135deg,#0a150a,#1a3a1a);">
+          <svg viewBox="0 0 280 130" xmlns="http://www.w3.org/2000/svg">
+            <!-- botón -->
+            <rect x="105" y="35" width="70" height="60" rx="6" fill="#1a3a1a" stroke="#66bb6a" stroke-width="2"/>
+            <rect x="118" y="48" width="44" height="34" rx="4" fill="#0d220d"/>
+            <text x="140" y="70" text-anchor="middle" fill="#66bb6a" font-size="20">↺</text>
+            <!-- flecha reset -->
+            <text x="140" y="112" text-anchor="middle" fill="rgba(102,187,106,.6)" font-size="8" font-family="monospace">RESET</text>
+            <!-- efectos clic -->
+            <circle cx="60" cy="65" r="20" fill="none" stroke="rgba(102,187,106,.3)" stroke-width="1.5"/>
+            <circle cx="220" cy="65" r="20" fill="none" stroke="rgba(102,187,106,.3)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="comp-body">
+          <span class="comp-tag">Componente 08</span>
+          <h3 class="comp-name">Botón de Reset</h3>
+          <p class="comp-desc">Al presionarlo <strong>reinicia el programa</strong> desde el inicio sin desconectar la placa. Equivale a apagar y encender el Arduino. Muy útil durante el desarrollo.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Tabla de pines de alimentación -->
+    <div class="pinout-section">
+      <div class="pinout-header">
+        <span class="pinout-icon">🔌</span>
+        <div>
+          <p class="pinout-tag">Referencia rápida</p>
+          <h2 class="pinout-title">Pines de Alimentación y Tierra</h2>
+        </div>
+      </div>
+      <div class="pinout-body">
+        <p class="pinout-desc">
+          Además de los pines de datos, Arduino UNO tiene pines dedicados a la <strong>alimentación de componentes externos</strong>
+          como sensores, LEDs y módulos. Siempre conecta el <strong>GND</strong> de tu circuito al GND de Arduino.
+        </p>
+        <table class="pin-table">
+          <thead>
+            <tr>
+              <th>Pin</th>
+              <th>Voltaje</th>
+              <th>Tipo</th>
+              <th>Uso típico</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>5V</strong></td>
+              <td>5 V</td>
+              <td><span class="badge-pin badge-power">Alimentación</span></td>
+              <td>Sensores, módulos, LEDs</td>
+            </tr>
+            <tr>
+              <td><strong>3.3V</strong></td>
+              <td>3.3 V</td>
+              <td><span class="badge-pin badge-power">Alimentación</span></td>
+              <td>Módulos Bluetooth, WiFi, ESP8266</td>
+            </tr>
+            <tr>
+              <td><strong>GND</strong></td>
+              <td>0 V</td>
+              <td><span class="badge-pin badge-gnd">Tierra</span></td>
+              <td>Referencia de tierra del circuito</td>
+            </tr>
+            <tr>
+              <td><strong>VIN</strong></td>
+              <td>7–12 V</td>
+              <td><span class="badge-pin badge-power">Entrada</span></td>
+              <td>Alimentar Arduino desde circuito externo</td>
+            </tr>
+            <tr>
+              <td><strong>A0–A5</strong></td>
+              <td>0–5 V entrada</td>
+              <td><span class="badge-pin badge-analog">Analógico</span></td>
+              <td>Leer sensores (potenciómetro, LDR, etc.)</td>
+            </tr>
+            <tr>
+              <td><strong>D2–D13</strong></td>
+              <td>0 V / 5 V</td>
+              <td><span class="badge-pin badge-digital">Digital</span></td>
+              <td>LEDs, botones, servos, displays</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="tip">
+          <span class="tip-icon">⚠️</span>
+          <p><strong>Corriente máxima por pin:</strong> cada pin digital solo puede entregar <strong>40 mA</strong>. Para controlar motores o muchos LEDs usa un transistor o módulo controlador externo.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Código de ejemplo -->
+    <div class="pinout-section">
+      <div class="pinout-header">
+        <span class="pinout-icon">💻</span>
+        <div>
+          <p class="pinout-tag">Código ejemplo</p>
+          <h2 class="pinout-title">Sketch Básico: Parpadeo de LED</h2>
+        </div>
+      </div>
+      <div class="pinout-body">
+        <p class="pinout-desc">
+          El sketch <strong>"Blink"</strong> es el "Hola Mundo" de Arduino. Hace parpadear el LED integrado del pin 13
+          con un intervalo de 1 segundo. Todo sketch en Arduino tiene <strong>setup()</strong> (se ejecuta una vez) y
+          <strong>loop()</strong> (se repite infinitamente).
+        </p>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Arduino C++ – Blink</span>
+            <div class="code-dots"><span></span><span></span><span></span></div>
+          </div>
+<pre><span class="cm">// ── Blink: parpadeo del LED integrado ─────────</span>
+
+<span class="kw">const</span> <span class="tp">int</span> LED_PIN = <span class="nm">13</span>;   <span class="cm">// pin del LED integrado</span>
+
+<span class="cm">// setup() corre UNA sola vez al iniciar</span>
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">pinMode</span>(LED_PIN, OUTPUT);  <span class="cm">// configura pin como salida</span>
+}
+
+<span class="cm">// loop() se repite INFINITAMENTE</span>
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="fn">digitalWrite</span>(LED_PIN, HIGH);  <span class="cm">// enciende LED</span>
+  <span class="fn">delay</span>(<span class="nm">1000</span>);                  <span class="cm">// espera 1000 ms = 1 seg</span>
+  <span class="fn">digitalWrite</span>(LED_PIN, LOW);   <span class="cm">// apaga LED</span>
+  <span class="fn">delay</span>(<span class="nm">1000</span>);                  <span class="cm">// espera 1 seg</span>
+}</pre>
+        </div>
+        <div class="tip">
+          <span class="tip-icon">💡</span>
+          <p>Cambia el valor de <strong>delay()</strong> para hacer el parpadeo más rápido o lento. Por ejemplo <code style="color:#ffa657">delay(200)</code> parpadea 5 veces por segundo.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-school">Centro de Bachillerato Tecnológico Industrial y de Servicios 144</p>
+      <p class="footer-specialty">Especialidad: Inteligencia Artificial</p>
+      <p class="footer-author">Samuel Husai Lopez Ramos</p>
+      <div class="footer-line"></div>
+      <p class="footer-author" style="margin-top:8px;opacity:.75;">Profesor: Jordy Chirino Balcazar</p>
+    </div>
+  </footer>
+
+</body>
+</html>

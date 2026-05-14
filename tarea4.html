@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guía CSS3 – Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #00080f;
+      --surface: #001018;
+      --surface2: #001a26;
+      --accent: #22d3ee;
+      --accent2: #06b6d4;
+      --accent3: #a5f3fc;
+      --blue: #3b82f6;
+      --purple: #a78bfa;
+      --white: #ffffff;
+      --muted: rgba(255,255,255,.52);
+      --code-bg: #000d14;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Rajdhani', sans-serif; background: var(--bg); color: var(--white); min-height: 100vh; }
+
+    /* ── BOTÓN REGRESAR ── */
+    .btn-back {
+      position: fixed; top: 22px; left: 22px; z-index: 200;
+      display: flex; align-items: center; gap: 8px;
+      text-decoration: none; color: var(--accent);
+      font-size: .85rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      background: rgba(0,8,15,.85); border: 1px solid rgba(34,211,238,.3);
+      padding: 10px 18px; border-radius: 50px;
+      backdrop-filter: blur(12px); transition: all .3s ease;
+    }
+    .btn-back:hover {
+      background: rgba(34,211,238,.12); border-color: var(--accent);
+      box-shadow: 0 0 22px rgba(34,211,238,.3); transform: translateX(-3px);
+    }
+    .btn-back svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding: 80px 24px 60px; text-align: center;
+      background: linear-gradient(145deg, #00050a 0%, #000d18 35%, #001525 65%, #002035 100%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(34,211,238,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34,211,238,.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hero-glow {
+      position: absolute; width: 800px; height: 800px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(34,211,238,.1) 0%, transparent 65%);
+      top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none;
+    }
+    .hero-glow2 {
+      position: absolute; width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,.08) 0%, transparent 65%);
+      top: 20%; right: 10%; pointer-events: none;
+    }
+    /* propiedades CSS flotando de fondo */
+    .hero-css-bg {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+      opacity: .06; font-family: 'Fira Code', monospace; font-size: .75rem;
+      color: var(--accent3); line-height: 2.1; padding: 20px;
+      white-space: pre;
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 760px; }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: .75rem; font-weight: 600; letter-spacing: .35em; text-transform: uppercase;
+      color: var(--accent); border: 1px solid rgba(34,211,238,.25);
+      padding: 6px 18px; border-radius: 50px; margin-bottom: 28px;
+      background: rgba(34,211,238,.07);
+    }
+    .hero-eyebrow span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; animation: blink 1.4s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1}50%{opacity:.1} }
+
+    /* preview de caja CSS animada */
+    .css-box-preview {
+      width: 100px; height: 100px; margin: 0 auto 28px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(34,211,238,.3), rgba(59,130,246,.3));
+      border: 2px solid rgba(34,211,238,.5);
+      box-shadow: 0 0 30px rgba(34,211,238,.3), inset 0 0 20px rgba(34,211,238,.1);
+      animation: cssbox 4s ease-in-out infinite;
+    }
+    @keyframes cssbox {
+      0%,100% { border-radius: 16px; transform: rotate(0deg) scale(1); }
+      25%      { border-radius: 50%; transform: rotate(90deg) scale(1.1); }
+      50%      { border-radius: 8px; transform: rotate(180deg) scale(.9); }
+      75%      { border-radius: 50%; transform: rotate(270deg) scale(1.1); }
+    }
+
+    .hero-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(4rem,12vw,9rem); font-weight: 900; line-height: 1;
+      color: var(--accent);
+      text-shadow: 0 0 40px rgba(34,211,238,.6), 0 0 100px rgba(34,211,238,.2);
+      margin-bottom: 8px;
+    }
+    .hero-logo sup { font-size: 2.5rem; vertical-align: super; color: var(--blue); }
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1rem,3vw,1.7rem); font-weight: 700;
+      color: var(--white); letter-spacing: .15em; text-transform: uppercase; margin-bottom: 18px;
+    }
+    .hero-sub { font-size: 1.05rem; color: var(--accent3); line-height: 1.7; margin-bottom: 36px; }
+
+    .hero-index { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .idx-link {
+      text-decoration: none; color: rgba(255,255,255,.6);
+      font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      padding: 7px 16px; border-radius: 6px;
+      border: 1px solid rgba(34,211,238,.2); background: rgba(34,211,238,.05);
+      transition: all .25s;
+    }
+    .idx-link:hover { color: var(--white); border-color: var(--accent); background: rgba(34,211,238,.12); }
+
+    /* ── CONTENIDO ── */
+    .wrap { max-width: 900px; margin: 0 auto; padding: 70px 28px 80px; }
+
+    /* separador de capítulo */
+    .chap { display: flex; align-items: center; gap: 16px; margin: 60px 0 28px; }
+    .chap:first-child { margin-top: 0; }
+    .chap-num {
+      font-family: 'Orbitron', sans-serif; font-size: .65rem; font-weight: 900;
+      letter-spacing: .2em; color: var(--accent);
+      background: rgba(34,211,238,.1); border: 1px solid rgba(34,211,238,.3);
+      padding: 5px 12px; border-radius: 4px; white-space: nowrap;
+    }
+    .chap-title { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--white); }
+    .chap-line { flex: 1; height: 1px; background: linear-gradient(90deg,rgba(34,211,238,.4),transparent); }
+
+    /* prosa */
+    .prose p { font-size: 1rem; color: rgba(255,255,255,.75); line-height: 1.8; margin-bottom: 14px; }
+    .prose strong { color: var(--accent2); }
+    .prose ul { padding-left: 20px; margin-bottom: 14px; }
+    .prose ul li { font-size: 1rem; color: rgba(255,255,255,.72); line-height: 1.8; }
+    .prose ul li::marker { color: var(--accent); }
+
+    /* nota */
+    .note {
+      border-left: 3px solid var(--accent);
+      padding: 14px 20px; margin: 20px 0;
+      background: rgba(34,211,238,.05); border-radius: 0 8px 8px 0;
+      font-size: .95rem; color: var(--accent3); line-height: 1.6;
+    }
+    .note strong { color: var(--accent); }
+
+    /* código */
+    .code-wrap { margin: 20px 0; }
+    .code-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #001220; border: 1px solid rgba(34,211,238,.2);
+      border-bottom: none; border-radius: 8px 8px 0 0; padding: 8px 16px;
+    }
+    .code-bar-label { font-size: .7rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+    .code-bar-dots { display: flex; gap: 6px; }
+    .code-bar-dots span { width: 10px; height: 10px; border-radius: 50%; }
+    pre {
+      font-family: 'Fira Code', monospace; font-size: .82rem; line-height: 1.75;
+      background: var(--code-bg); border: 1px solid rgba(34,211,238,.12);
+      border-radius: 0 0 8px 8px; padding: 18px 20px;
+      overflow-x: auto; white-space: pre;
+    }
+    /* colores sintaxis CSS */
+    .sl  { color: #22d3ee; }           /* selector */
+    .pr  { color: #c4b5fd; }           /* propiedad */
+    .vl  { color: #86efac; }           /* valor */
+    .un  { color: #fbbf24; }           /* unidad / número */
+    .cm  { color: #374151; font-style: italic; }  /* comentario */
+    .fn  { color: #f97316; }           /* función */
+    .kw  { color: #e879f9; }           /* keyword */
+    .at  { color: #fbbf24; }           /* at-rule */
+    .tx  { color: rgba(255,255,255,.78); }
+
+    /* tarjetas de propiedades */
+    .prop-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(255px,1fr));
+      gap: 14px; margin: 20px 0;
+    }
+    .prop-card {
+      background: var(--surface); border: 1px solid rgba(34,211,238,.1);
+      border-radius: 10px; padding: 16px 18px;
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .prop-card:hover { border-color: rgba(34,211,238,.35); box-shadow: 0 0 18px rgba(34,211,238,.07); }
+    .prop-name { font-family: 'Fira Code', monospace; font-size: .88rem; color: var(--accent); margin-bottom: 5px; }
+    .prop-desc { font-size: .87rem; color: rgba(255,255,255,.62); line-height: 1.5; }
+    .prop-val  { font-family: 'Fira Code', monospace; font-size: .75rem; color: var(--accent3); margin-top: 5px; opacity: .8; }
+
+    /* demo visual inline */
+    .demo-row {
+      display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0; align-items: flex-start;
+    }
+    .demo-box {
+      flex: 1; min-width: 200px;
+      background: var(--surface); border: 1px solid rgba(34,211,238,.15);
+      border-radius: 10px; padding: 18px; text-align: center;
+    }
+    .demo-box p { font-size: .8rem; color: var(--muted); margin-top: 10px; letter-spacing: .06em; }
+
+    /* imagen */
+    .ref-img {
+      width: 100%; border-radius: 12px; object-fit: cover;
+      border: 1px solid rgba(34,211,238,.15); display: block;
+      margin: 20px 0; box-shadow: 0 8px 32px rgba(0,0,0,.5); max-height: 280px;
+      filter: brightness(.88) saturate(1.1);
+    }
+    .img-cap { font-size: .75rem; color: var(--muted); text-align: center; margin-top: -12px; margin-bottom: 20px; letter-spacing: .06em; }
+
+    /* tabla */
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    th { background: rgba(34,211,238,.1); color: var(--accent); font-family: 'Orbitron',sans-serif; font-size: .7rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; padding: 12px 16px; text-align: left; border-bottom: 1px solid rgba(34,211,238,.2); }
+    td { padding: 11px 16px; font-size: .9rem; color: rgba(255,255,255,.72); border-bottom: 1px solid rgba(255,255,255,.05); vertical-align: top; }
+    tr:hover td { background: rgba(34,211,238,.03); }
+    td code { font-family: 'Fira Code',monospace; font-size: .8rem; color: var(--accent); background: rgba(34,211,238,.08); padding: 2px 7px; border-radius: 4px; }
+
+    /* barra de progreso */
+    .levels { display: flex; flex-direction: column; gap: 12px; margin: 20px 0; }
+    .level-item { display: flex; align-items: center; gap: 14px; }
+    .level-label { font-size: .82rem; font-weight: 600; color: var(--accent3); width: 130px; flex-shrink: 0; }
+    .level-bar-bg { flex: 1; height: 8px; background: rgba(255,255,255,.07); border-radius: 50px; overflow: hidden; }
+    .level-bar-fill { height: 100%; border-radius: 50px; background: linear-gradient(90deg, var(--accent2), var(--blue)); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: linear-gradient(180deg,#00050a 0%,#000308 100%);
+      border-top: 1px solid rgba(34,211,238,.1);
+      padding: 36px 28px 24px; text-align: center;
+    }
+    .footer-inner { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .footer-school { font-family: 'Orbitron',sans-serif; font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+    .footer-specialty { font-size: .9rem; font-weight: 600; letter-spacing: .12em; color: var(--accent3); }
+    .footer-author { font-size: .83rem; color: rgba(165,243,252,.4); letter-spacing: .1em; margin-top: 4px; }
+    .footer-line { width: 50px; height: 1px; background: rgba(34,211,238,.2); margin: 8px auto 0; }
+
+    @media(max-width:600px){
+      .prop-grid { grid-template-columns: 1fr; }
+      .wrap { padding: 50px 18px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<a href="index.html" class="btn-back">
+  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+  Regresar
+</a>
+
+<!-- ══════ HERO ══════ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-css-bg">color: #22d3ee;  display: flex;  border-radius: 12px;
+background: linear-gradient(135deg, #001525, #003a5c);
+font-family: 'Rajdhani', sans-serif;  transition: all .3s ease;
+grid-template-columns: repeat(3, 1fr);  box-shadow: 0 8px 32px rgba(0,0,0,.5);
+animation: pulse 2s infinite;  transform: translateY(-4px);  opacity: .85;</div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span></span>Cultura Digital 2 — Unidad 4</div>
+    <div class="css-box-preview"></div>
+    <div class="hero-logo">CSS<sup>3</sup></div>
+    <p class="hero-title">Guía Completa desde Cero</p>
+    <p class="hero-sub">Domina el lenguaje que da vida visual a la web: selectores, colores, tipografía, layout con Flexbox y Grid, animaciones y mucho más.</p>
+    <nav class="hero-index">
+      <a class="idx-link" href="#s1">¿Qué es CSS?</a>
+      <a class="idx-link" href="#s2">Sintaxis</a>
+      <a class="idx-link" href="#s3">Selectores</a>
+      <a class="idx-link" href="#s4">Colores</a>
+      <a class="idx-link" href="#s5">Tipografía</a>
+      <a class="idx-link" href="#s6">Box Model</a>
+      <a class="idx-link" href="#s7">Flexbox</a>
+      <a class="idx-link" href="#s8">Grid</a>
+      <a class="idx-link" href="#s9">Animaciones</a>
+      <a class="idx-link" href="#s10">Variables</a>
+      <a class="idx-link" href="#s11">Responsive</a>
+    </nav>
+  </div>
+</section>
+
+<!-- ══════ CONTENIDO ══════ -->
+<div class="wrap">
+
+  <!-- ── 1. QUÉ ES CSS ── -->
+  <div id="s1" class="chap">
+    <span class="chap-num">CAP 01</span>
+    <span class="chap-title">¿Qué es CSS?</span>
+    <div class="chap-line"></div>
+  </div>
+  <div class="prose">
+    <p><strong>CSS (Cascading Style Sheets)</strong> es el lenguaje que controla la presentación visual de las páginas web. Mientras HTML define el contenido y la estructura, CSS define <strong>cómo se ve</strong>: colores, fuentes, espaciado, tamaños, posición y animaciones.</p>
+    <p>La palabra <strong>"Cascading"</strong> (en cascada) hace referencia a cómo los estilos se aplican en orden de prioridad desde los más generales hasta los más específicos. La versión actual es <strong>CSS3</strong>, que introdujo animaciones, transiciones, variables y sistemas de layout modernos.</p>
+  </div>
+
+  <img class="ref-img" src="https://images.unsplash.com/photo-1523437113738-bbd3cc89fb19?w=860&q=80" alt="CSS3"/>
+  <p class="img-cap">CSS3 transforma documentos HTML sin estilo en interfaces visuales atractivas y profesionales</p>
+
+  <div class="note"><strong>💡 Regla básica:</strong> CSS se separa del HTML para mantener el código organizado. Un archivo <strong>.css</strong> puede dar estilo a miles de páginas al mismo tiempo.</div>
+
+  <!-- ── 2. SINTAXIS ── -->
+  <div id="s2" class="chap">
+    <span class="chap-num">CAP 02</span>
+    <span class="chap-title">Sintaxis y Formas de Incluir CSS</span>
+    <div class="chap-line"></div>
+  </div>
+  <div class="prose">
+    <p>Una <strong>regla CSS</strong> se compone de un selector y un bloque de declaraciones. Cada declaración tiene una propiedad y un valor separados por dos puntos.</p>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-bar">
+      <span class="code-bar-label">Anatomía de una regla CSS</span>
+      <div class="code-bar-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+    </div>
+    <pre><span class="cm">/* selector  { propiedad: valor; } */</span>
+
+<span class="sl">h1</span> {
+  <span class="pr">color</span>:       <span class="vl">#22d3ee</span>;
+  <span class="pr">font-size</span>:   <span class="un">2rem</span>;
+  <span class="pr">font-weight</span>: <span class="un">700</span>;
+  <span class="pr">text-align</span>:  <span class="vl">center</span>;
+}
+
+<span class="sl">.tarjeta</span> {
+  <span class="pr">background</span>:  <span class="vl">#001525</span>;
+  <span class="pr">padding</span>:     <span class="un">20px</span>;
+  <span class="pr">border-radius</span>: <span class="un">12px</span>;
+  <span class="pr">box-shadow</span>:  <span class="un">0 4px 20px</span> <span class="vl">rgba(0,0,0,.4)</span>;
+}</pre>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-bar">
+      <span class="code-bar-label">3 formas de incluir CSS en HTML</span>
+      <div class="code-bar-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+    </div>
+    <pre><span class="cm">&lt;!-- 1. EXTERNO (recomendado) --&gt;</span>
+&lt;<span class="kw">link</span> <span class="at">rel</span>=<span class="vl">"stylesheet"</span> <span class="at">href</span>=<span class="vl">"estilos.css"</span>/&gt;
+
+<span class="cm">&lt;!-- 2. INTERNO (en el &lt;head&gt;) --&gt;</span>
+&lt;<span class="kw">style</span>&gt;
+  <span class="sl">body</span> { <span class="pr">background</span>: <span class="vl">#000</span>; }
+&lt;/<span class="kw">style</span>&gt;
+
+<span class="cm">&lt;!-- 3. INLINE (en línea, evitar) --&gt;</span>
+&lt;<span class="kw">p</span> <span class="at">style</span>=<span class="vl">"color: red; font-size: 14px;"</span>&gt;
+  Texto
+&lt;/<span class="kw">p</span>&gt;</pre>
+  </div>
+
+  <!-- ── 3. SELECTORES ── -->
+  <div id="s3" class="chap">
+    <span class="chap-num">CAP 03</span>
+    <span class="chap-title">Selectores</span>
+    <div class="chap-line"></div>
+  </div>
+  <div class="prose">
+    <p>Los selectores indican <strong>a qué elementos HTML</strong> se aplicarán los estilos. Son la parte más poderosa de CSS — aprender a combinarlos es clave para escribir código eficiente.</p>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-bar">
+      <span class="code-bar-label">Tipos de selectores</span>
+      <div class="code-bar-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+    </div>
+    <pre><span class="cm">/* UNIVERSAL — todos los elementos */</span>
+<span class="sl">*</span> { <span class="pr">box-sizing</span>: <span class="vl">border-box</span>; }
+
+<span class="cm">/* ETIQUETA — todos los h2 */</span>
+<span class="sl">h2</span> { <span class="pr">color</span>: <span class="vl">white</span>; }
+
+<span class="cm">/* CLASE — elementos con class="btn" */</span>
+<span class="sl">.btn</span> { <span class="pr">padding</span>: <span class="un">10px 20px</span>; }
+
+<span class="cm">/* ID — elemento único con id="hero" */</span>
+<span class="sl">#hero</span> { <span class="pr">min-height</span>: <span class="un">100vh</span>; }
+
+<span class="cm">/* DESCENDIENTE — p dentro de .card */</span>
+<span class="sl">.card p</span> { <span class="pr">font-size</span>: <span class="un">1rem</span>; }
+
+<span class="cm">/* HIJO DIRECTO */</span>
+<span class="sl">nav > a</span> { <span class="pr">color</span>: <span class="vl">#22d3ee</span>; }
+
+<span class="cm">/* PSEUDO-CLASE — al pasar el ratón */</span>
+<span class="sl">.btn:hover</span>  { <span class="pr">background</span>: <span class="vl">#22d3ee</span>; }
+<span class="sl">li:first-child</span> { <span class="pr">font-weight</span>: <span class="un">700</span>; }
+<span class="sl">input:focus</span> { <span class="pr">outline</span>: <span class="un">2px</span> <span class="vl">solid #22d3ee</span>; }
+
+<span class="cm">/* PSEUDO-ELEMENTO — parte del elemento */</span>
+<span class="sl">p::first-line</span>  { <span class="pr">color</span>: <span class="vl">#a5f3fc</span>; }
+<span class="sl">.card::before</span>  { <span class="pr">content</span>: <span class="vl">'★'</span>; }
+<span class="sl">.card::after</span>   { <span class="pr">content</span>: <span class="vl">''</span>; }
+
+<span class="cm">/* ATRIBUTO */</span>
+<span class="sl">input[type="email"]</span> { <span class="pr">border</span>: <span class="vl">solid #22d3ee</span>; }</pre>
+  </div>
+
+  <table>
+    <thead><tr><th>Selector</th><th>Ejemplo</th><th>Selecciona</th></tr></thead>
+    <tbody>
+      <tr><td>Universal</td><td><code>*</code></td><td>Todos los elementos</td></tr>
+      <tr><td>Etiqueta</td><td><code>p</code></td><td>Todos los párrafos</td></tr>
+      <tr><td>Clase</td><td><code>.menu</code></td><td>Elementos con class="menu"</td></tr>
+      <tr><td>ID</td><td><code>#logo</code></td><td>El único elemento con id="logo"</td></tr>
+      <tr><td>Combinado</td><td><code>div.card</code></td><td>Divs que tienen la clase card</td></tr>
+      <tr><td>Agrupado</td><td><code>h1, h2, h3</code></td><td>Los tres encabezados a la vez</td></tr>
+      <tr><td>:hover</td><td><code>a:hover</code></td><td>Enlace al pasar el mouse</td></tr>
+      <tr><td>:nth-child</td><td><code>li:nth-child(2)</code></td><td>El segundo elemento de la lista</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ── 4. COLORES ── -->
+  <div id="s4" class="chap">
+    <span class="chap-num">CAP 04</span>
+    <span class="chap-title">Colores y Fondos</span>
+    <div class="chap-line"></div>
+  </div>
+  <div class="prose">
+    <p>CSS admite varios formatos para definir colores. Para fondos se puede usar color sólido, gradiente o imagen.</p>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-bar">
+      <span class="code-bar-label">Colores y fondos</span>
+      <div class="code-bar-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+    </div>
+    <pre><span class="sl">.colores</span> {
+  <span class="cm">/* Por nombre */</span>
+  <span class="pr">color</span>: <span class="vl">cyan</span>;
+
+  <span class="cm">/* Hexadecimal */</span>
+  <span class="pr">color</span>: <span class="vl">#22d3ee</span>;
+  <span class="pr">color</span>: <span class="vl">#22d3ee80</span>;     <span class="cm">/* con transparencia */</span>
+
+  <span class="cm">/* RGB y RGBA */</span>
+  <span class="pr">color</span>: <span class="fn">rgb</span>(<span class="un">34, 211, 238</span>);
+  <span class="pr">color</span>: <span class="fn">rgba</span>(<span class="un">34, 211, 238, 0.5</span>);
+
+  <span class="cm">/* HSL — matiz, saturación, luminosidad */</span>
+  <span class="pr">color</span>: <span class="fn">hsl</span>(<span class="un">189, 85%, 53%</span>);
+}
+
+<span class="sl">.fondos</span> {
+  <span class="cm">/* Sólido */</span>
+  <span class="pr">background-color</span>: <span class="vl">#001525</span>;
+
+  <span class="cm">/* Gradiente lineal */</span>
+  <span class="pr">background</span>: <span class="fn">linear-gradient</span>(
+    <span class="un">135deg</span>, <span class="vl">#001525</span>, <span class="vl">#003a5c</span>
+  );
+
+  <span class="cm">/* Gradiente radial */</span>
+  <span class="pr">background</span>: <span class="fn">radial-gradient</span>(
+    <span class="vl">circle</span>, <span class="vl">#22d3ee</span>, <span class="vl">#001525</span>
+  );
+
+  <span class="cm">/* Imagen de fondo */</span>
+  <span class="pr">background-image</span>: <span class="fn">url</span>(<span class="vl">'fondo.jpg'</span>);
+  <span class="pr">background-size</span>:   <span class="vl">cover</span>;
+  <span class="pr">background-position</span>: <span class="vl">center</span>;
+}</pre>
+  </div>
+
+  <img class="ref-img" src="https://images.unsplash.com/photo-1550859492-d5da9d8e45f3?w=860&q=80" alt="Colores CSS"/>
+  <p class="img-cap">Los gradientes CSS3 permiten crear fondos complejos sin imágenes externas</p>
+
+  <!-- ── 5. TIPOGRAFÍA ── -->
+  <div id="s5" class="chap">
+    <span class="chap-num">CAP 05</span>
+    <span class="chap-title">Tipografía y Texto</span>
+    <div class="chap-line"></div>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-bar">
+      <span class="code-bar-label">Propiedades de texto</span>
+      <div class="code-bar-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+    </div>
+    <pre><span class="cm">/* Importar fuente de Google Fonts */</span>
+<span class="at">@import</span> <span class="fn">url</span>(<span class="vl">'https://fonts.googleapis.com/css2?family=Rajdhani'</span>);
+
+<span class="sl">body</span> {
+  <span class="pr">font-family</span>:    <span class="vl">'Rajdhani', sans-serif</span>;
+  <span class="pr">font-size</span>:      <span class="un">16px</span>;       <span class="cm">/* base */</span>
+  <span class="pr">font-weight</span>:    <span class="un">400</span>;        <span class="cm">/* 100-900 */</span>
+  <span class="pr">font-style</span>:     <span class="vl">normal</span>;    <span class="cm">/* italic */</span>
+  <span class="pr">line-height</span>:    <span class="un">1.6</span>;
+  <span class="pr">letter-spacing</span>: <span class="un">.05em</span>;
+  <span class="pr">word-spacing</span>:   <span class="un">2px</span>;
+  <span class="pr">text-align</span>:     <span class="vl">left</span>;      <span class="cm">/* center | right | justify */</span>
+  <span class="pr">text-transform</span>: <span class="vl">none</span>;      <span class="cm">/* uppercase | lowercase */</span>
+  <span class="pr">text-decoration</span>: <span class="vl">none</span>;     <span class="cm">/* underline | line-through */</span>
+  <span class="pr">text-shadow</span>: <span class="un">2px 2px 4px</span> <span class="fn">rgba</span>(<span class="un">0,0,0,.5</span>);
+}
+
+<span class="cm">/* Unidades de tamaño */</span>
+<span class="sl">h1</span> { <span class="pr">font-size</span>: <span class="un">3rem</span>;  }    <span class="cm">/* relativo a raíz */</span>
+<span class="sl">h2</span> { <span class="pr">font-size</span>: <span class="un">2em</span>;  }    <span class="cm">/* relativo al padre */</span>
+<span class="sl">p</span>  { <span class="pr">font-size</span>: <span class="un">1vw</span>;  }    <span class="cm">/* relativo al viewport */</span>
+
+<span class="cm">/* Tamaño fluido con clamp */</span>
+<span class="sl">h1</span> { <span class="pr">font-size</span>: <span class="fn">clamp</span>(<span class="un">1.5rem, 5vw, 4rem</span>); }</pre>
+  </div>
+
+  <div class="prop-grid">
+    <div class="prop-card"><div class="prop-name">font-family</div><div class="prop-desc">Define la fuente tipográfica del texto.</div><div class="prop-val">'Arial', sans-serif</div></div>
+    <div class="prop-card"><div class="prop-name">font-size</div><div class="prop-desc">Tamaño del texto en px, rem, em, vw.</div><div class="prop-val">1rem / 16px / 2vw</div></div>
+    <div class="prop-card"><div class="prop-name">font-weight</div><div class="prop-desc">Grosor de la fuente.</div><div class="prop-val">100 | 400 | 700 | 900</div></div>
+    <div class="prop-card"><div class="prop-name">line-height</div><div class="prop-desc">Altura de línea, mejora la legibilidad.</div><div class="prop-val">1.5 / 1.8 / 24px</div></div>
+    <div class="prop-card"><div class="prop-name">letter-spacing</div><div class="prop-desc">Espacio entre letras (tracking).</div><div class="prop-val">0.1em / 2px</div></div>
+    <div class="prop-card"><div class="prop-name">text-transform</div><div class="prop-desc">Convierte el texto a mayúsculas/minúsculas.</div><div class="prop-val">uppercase | lowercase</div></div>
+  </div>
+
+  <!-- ── 6. BOX MODEL ── -->
+  <div id="s6" class="chap">
+    <span class="chap-num">CAP 06</span>
+    <span class="chap-title">El Modelo de Caja (Box Model)</span>
+    <div class="chap-line"></div>
+  </div>
+  <div class="prose">
+    <p>Cada elemento HTML es una <strong>caja rectangular</strong>. El Box Model describe las capas que la componen: contenido, padding, border y margin. Entenderlo es fundamental para controlar el espacio en CSS.</p>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-bar">
+      <span class="code-bar-label">Box Model completo</span>
+      <div class="code-bar-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+    </div>
+    <pre><span class="sl">.caja</span> {
+  <span class="cm">/* Dimensiones del contenido */</span>
+  <span class="pr">width</span>:   <span class="un">300px</span>;
+  <span class="pr">height</span>:  <span class="un">200px</span>;
+
+  <span class="cm">/* Relleno interior (PADDING) */</span>
+  <span class="pr">padding</span>:        <span class="un">20px</span>;        <span class="cm">/* todos */</span>
+  <span class="pr">padding-top</span>:    <span class="un">10px</span>;
+  <span class="pr">padding-right</span>:  <span class="un">20px</span>;
+  <span class="pr">padding-bottom</span>: <span class="un">10px</span>;
+  <span class="pr">padding-left</span>:   <span class="un">20px</span>;
+  <span class="pr">padding</span>:        <span class="un">10px 20px</span>;   <span class="cm">/* arriba/abajo  izq/der */</span>
+
+  <span class="cm">/* Borde (BORDER) */</span>
+  <span class="pr">border</span>:        <span class="un">2px</span> <span class="vl">solid #22d3ee</span>;
+  <span class="pr">border-radius</span>: <span class="un">12px</span>;        <span class="cm">/* esquinas redondeadas */</span>
+
+  <span class="cm">/* Margen exterior (MARGIN) */</span>
+  <span class="pr">margin</span>:        <span class="un">20px</span>;
+  <span class="pr">margin</span>:        <span class="un">0 auto</span>;      <span class="cm">/* centrar horizontalmente */</span>
+
+  <span class="cm">/* IMPORTANTE: incluir border en el ancho */</span>
+  <span class="pr">box-sizing</span>:    <span class="vl">border-box</span>;
+
+  <span class="cm">/* Sombra */</span>
+  <span class="pr">box-shadow</span>: <span class="un">0 8px 32px</span> <span class="fn">rgba</span>(<span class="un">0,0,0,.4</span>);
+}</pre>
+  </div>
+
+  <img class="ref-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=860&q=80" alt="Box Model"/>
+  <p class="img-cap">El Box Model es la base de todo el sistema de espaciado en CSS</p>
+
+  <!-- ── 7. FLEXBOX ── -->
+  <div id="s7" class="chap">
+    <span class="chap-num">CAP 07</span>
+    <span class="chap-title">Flexbox — Layout Flexible</span>
+    <div class="chap-line"></div>
+  </div>
+  <div class="prose">
+    <p><strong>Flexbox</strong> es un sistema de layout unidimensional (una fila o una columna). Es ideal para alinear elementos, distribuir espacio y centrar contenido tanto horizontal como verticalmente con facilidad.</p>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-bar">
+      <span class="code-bar-label">Propiedades Flexbox</span>
+      <div class="code-bar-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+    </div>
+    <pre><span class="cm">/* ── CONTENEDOR FLEX ── */</span>
+<span class="sl">.contenedor</span> {
+  <span class="pr">display</span>:         <span class="vl">flex</span>;
+
+  <span class="cm">/* Dirección */</span>
+  <span class="pr">flex-direction</span>:  <span class="vl">row</span>;         <span class="cm">/* row | column | row-reverse */</span>
+
+  <span class="cm">/* Alineación eje principal (horizontal) */</span>
+  <span class="pr">justify-content</span>: <span class="vl">center</span>;     <span class="cm">/* flex-start | flex-end | space-between | space-around */</span>
+
+  <span class="cm">/* Alineación eje cruzado (vertical) */</span>
+  <span class="pr">align-items</span>:     <span class="vl">center</span>;     <span class="cm">/* stretch | flex-start | flex-end */</span>
+
+  <span class="cm">/* Envoltura */</span>
+  <span class="pr">flex-wrap</span>:       <span class="vl">wrap</span>;        <span class="cm">/* nowrap | wrap-reverse */</span>
+
+  <span class="cm">/* Espacio entre hijos */</span>
+  <span class="pr">gap</span>:             <span class="un">16px</span>;
+}
+
+<span class="cm">/* ── HIJOS FLEX ── */</span>
+<span class="sl">.hijo</span> {
+  <span class="pr">flex</span>:      <span class="un">1</span>;               <span class="cm">/* crecer y encogerse */</span>
+  <span class="pr">flex-grow</span>: <span class="un">2</span>;               <span class="cm">/* crecimiento relativo */</span>
+  <span class="pr">flex-basis</span>: <span class="un">200px</span>;          <span class="cm">/* tamaño base */</span>
+  <span class="pr">order</span>:     <span class="un">1</span>;               <span class="cm">/* orden visual */</span>
+  <span class="pr">align-self</span>: <span class="vl">flex-end</span>;       <span class="cm">/* sobreescribe align-items */</span>
+}
+
+<span class="cm">/* CENTRADO PERFECTO con Flexbox */</span>
+<span class="sl">.centrado</span> {
+  <span class="pr">display</span>:         <span class="vl">flex</span>;
+  <span class="pr">justify-content</span>: <span class="vl">center</span>;
+  <span class="pr">align-items</span>:     <span class="vl">center</span>;
+  <span class="pr">min-height</span>:      <span class="un">100vh</span>;
+}</pre>
+  </div>
+
+  <img class="ref-img" src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=860&q=80" alt="Flexbox layout"/>
+  <p class="img-cap">Flexbox resolvió el problema del centrado vertical que fue difícil en CSS por años</p>
+
+  <!-- ── 8. GRID ── -->
+  <div id="s8" class="chap">
+    <span class="chap-num">CAP 08</span>
+    <span class="chap-title">CSS Grid — Layout Bidimensional</span>
+    <div class="chap-line"></div>
+  </div>
+  <div class="prose">
+    <p><strong>CSS Grid</strong> es el sistema de layout más poderoso de CSS. A diferencia de Flexbox, trabaja en dos dimensiones (filas Y columnas) al mismo tiempo. Es ideal para construir layouts completos de página.</p>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-bar">
+      <span class="code-bar-label">CSS Grid completo</span>
+      <div class="code-bar-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+    </div>
+    <pre><span class="cm">/* ── CONTENEDOR GRID ── */</span>
+<span class="sl">.grid</span> {
+  <span class="pr">display</span>: <span class="vl">grid</span>;
+
+  <span class="cm">/* 3 columnas iguales */</span>
+  <span class="pr">grid-template-columns</span>: <span class="fn">repeat</span>(<span class="un">3</span>, <span class="un">1fr</span>);
+
+  <span class="cm">/* Columnas específicas */</span>
+  <span class="pr">grid-template-columns</span>: <span class="un">200px 1fr 300px</span>;
+
+  <span class="cm">/* Filas automáticas de 200px */</span>
+  <span class="pr">grid-auto-rows</span>: <span class="un">200px</span>;
+
+  <span class="cm">/* Espacio entre celdas */</span>
+  <span class="pr">gap</span>: <span class="un">20px</span>;
+  <span class="pr">column-gap</span>: <span class="un">30px</span>;
+  <span class="pr">row-gap</span>:    <span class="un">20px</span>;
+}
+
+<span class="cm">/* ── AREAS NOMBRADAS ── */</span>
+<span class="sl">.pagina</span> {
+  <span class="pr">display</span>: <span class="vl">grid</span>;
+  <span class="pr">grid-template-areas</span>:
+    <span class="vl">"header  header"</span>
+    <span class="vl">"sidebar main  "</span>
+    <span class="vl">"footer  footer"</span>;
+  <span class="pr">grid-template-columns</span>: <span class="un">250px 1fr</span>;
+}
+
+<span class="sl">header</span>  { <span class="pr">grid-area</span>: <span class="vl">header</span>;  }
+<span class="sl">aside</span>   { <span class="pr">grid-area</span>: <span class="vl">sidebar</span>; }
+<span class="sl">main</span>    { <span class="pr">grid-area</span>: <span class="vl">main</span>;    }
+<span class="sl">footer</span>  { <span class="pr">grid-area</span>: <span class="vl">footer</span>;  }
+
+<span class="cm">/* ── HIJO GRID ── */</span>
+<span class="sl">.destacado</span> {
+  <span class="pr">grid-column</span>: <span class="un">1 / 3</span>;   <span class="cm">/* span de col 1 a 3 */</span>
+  <span class="pr">grid-row</span>:    <span class="un">1 / 2</span>;
+  <span class="pr">grid-column</span>: <span class="fn">span</span> <span class="un">2</span>;  <span class="cm">/* ocupa 2 columnas */</span>
+}</pre>
+  </div>
+
+  <!-- ── 9. ANIMACIONES ── -->
+  <div id="s9" class="chap">
+    <span class="chap-num">CAP 09</span>
+    <span class="chap-title">Transiciones y Animaciones</span>
+    <div class="chap-line"></div>
+  </div>
+  <div class="prose">
+    <p>CSS3 introdujo <strong>transiciones</strong> (cambios suaves entre dos estados) y <strong>animaciones</strong> (@keyframes) para crear movimiento sin JavaScript.</p>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-bar">
+      <span class="code-bar-label">Transiciones y @keyframes</span>
+      <div class="code-bar-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+    </div>
+    <pre><span class="cm">/* ── TRANSICIÓN — cambio suave en hover ── */</span>
+<span class="sl">.boton</span> {
+  <span class="pr">background</span>:  <span class="vl">#001525</span>;
+  <span class="pr">transform</span>:   <span class="fn">scale</span>(<span class="un">1</span>);
+  <span class="pr">transition</span>:  <span class="vl">all</span> <span class="un">.3s</span> <span class="vl">ease</span>;
+  <span class="cm">/* propiedad  duración  timing */</span>
+}
+<span class="sl">.boton:hover</span> {
+  <span class="pr">background</span>:  <span class="vl">#22d3ee</span>;
+  <span class="pr">transform</span>:   <span class="fn">scale</span>(<span class="un">1.05</span>);
+}
+
+<span class="cm">/* ── TRANSFORM — transformaciones 2D/3D ── */</span>
+<span class="sl">.elemento</span> {
+  <span class="pr">transform</span>: <span class="fn">translateX</span>(<span class="un">20px</span>);
+  <span class="pr">transform</span>: <span class="fn">rotate</span>(<span class="un">45deg</span>);
+  <span class="pr">transform</span>: <span class="fn">scale</span>(<span class="un">1.2</span>);
+  <span class="pr">transform</span>: <span class="fn">skew</span>(<span class="un">10deg</span>);
+  <span class="pr">transform</span>: <span class="fn">translate</span>(<span class="un">-50%, -50%</span>); <span class="cm">/* centrar absoluto */</span>
+}
+
+<span class="cm">/* ── ANIMACIÓN con @keyframes ── */</span>
+<span class="at">@keyframes</span> pulsar {
+  <span class="un">0%</span>   { <span class="pr">transform</span>: <span class="fn">scale</span>(<span class="un">1</span>);    <span class="pr">opacity</span>: <span class="un">1</span>; }
+  <span class="un">50%</span>  { <span class="pr">transform</span>: <span class="fn">scale</span>(<span class="un">1.1</span>);  <span class="pr">opacity</span>: <span class="un">.7</span>; }
+  <span class="un">100%</span> { <span class="pr">transform</span>: <span class="fn">scale</span>(<span class="un">1</span>);    <span class="pr">opacity</span>: <span class="un">1</span>; }
+}
+
+<span class="sl">.animado</span> {
+  <span class="pr">animation-name</span>:      <span class="vl">pulsar</span>;
+  <span class="pr">animation-duration</span>:  <span class="un">2s</span>;
+  <span class="pr">animation-timing-function</span>: <span class="vl">ease-in-out</span>;
+  <span class="pr">animation-iteration-count</span>: <span class="vl">infinite</span>;
+  <span class="pr">animation-delay</span>:     <span class="un">.5s</span>;
+  <span class="cm">/* Shorthand */</span>
+  <span class="pr">animation</span>: <span class="vl">pulsar</span> <span class="un">2s</span> <span class="vl">ease-in-out infinite</span>;
+}</pre>
+  </div>
+
+  <img class="ref-img" src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=860&q=80" alt="CSS Animaciones"/>
+  <p class="img-cap">Las animaciones CSS3 permiten crear experiencias visuales dinámicas sin JavaScript</p>
+
+  <!-- ── 10. VARIABLES ── -->
+  <div id="s10" class="chap">
+    <span class="chap-num">CAP 10</span>
+    <span class="chap-title">Variables CSS (Custom Properties)</span>
+    <div class="chap-line"></div>
+  </div>
+  <div class="prose">
+    <p>Las <strong>variables CSS</strong> (propiedades personalizadas) permiten definir valores reutilizables. Son la forma moderna de mantener colores, tamaños y tipografías consistentes en todo el sitio.</p>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-bar">
+      <span class="code-bar-label">Variables CSS — Custom Properties</span>
+      <div class="code-bar-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+    </div>
+    <pre><span class="cm">/* Declarar variables en :root (globales) */</span>
+<span class="sl">:root</span> {
+  <span class="pr">--color-primario</span>:   <span class="vl">#22d3ee</span>;
+  <span class="pr">--color-fondo</span>:      <span class="vl">#00080f</span>;
+  <span class="pr">--color-texto</span>:      <span class="vl">#ffffff</span>;
+  <span class="pr">--fuente-principal</span>: <span class="vl">'Rajdhani', sans-serif</span>;
+  <span class="pr">--radio-borde</span>:      <span class="un">12px</span>;
+  <span class="pr">--sombra</span>:           <span class="un">0 8px 32px</span> <span class="fn">rgba</span>(<span class="un">0,0,0,.4</span>);
+}
+
+<span class="cm">/* Usar variables con var() */</span>
+<span class="sl">body</span> {
+  <span class="pr">background</span>:  <span class="fn">var</span>(<span class="pr">--color-fondo</span>);
+  <span class="pr">color</span>:       <span class="fn">var</span>(<span class="pr">--color-texto</span>);
+  <span class="pr">font-family</span>: <span class="fn">var</span>(<span class="pr">--fuente-principal</span>);
+}
+
+<span class="sl">.tarjeta</span> {
+  <span class="pr">border-radius</span>: <span class="fn">var</span>(<span class="pr">--radio-borde</span>);
+  <span class="pr">box-shadow</span>:    <span class="fn">var</span>(<span class="pr">--sombra</span>);
+  <span class="pr">border</span>: <span class="un">1px</span> <span class="vl">solid</span> <span class="fn">var</span>(<span class="pr">--color-primario</span>);
+}
+
+<span class="cm">/* Modo oscuro con variables */</span>
+<span class="at">@media</span> (<span class="pr">prefers-color-scheme</span>: <span class="vl">dark</span>) {
+  <span class="sl">:root</span> {
+    <span class="pr">--color-fondo</span>: <span class="vl">#000000</span>;
+    <span class="pr">--color-texto</span>: <span class="vl">#e5e5e5</span>;
+  }
+}</pre>
+  </div>
+
+  <!-- ── 11. RESPONSIVE ── -->
+  <div id="s11" class="chap">
+    <span class="chap-num">CAP 11</span>
+    <span class="chap-title">Diseño Responsivo y Media Queries</span>
+    <div class="chap-line"></div>
+  </div>
+  <div class="prose">
+    <p>Un sitio web <strong>responsivo</strong> se adapta a cualquier tamaño de pantalla: celular, tablet, laptop o monitor de escritorio. CSS lo logra con <strong>Media Queries</strong> y unidades relativas.</p>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-bar">
+      <span class="code-bar-label">Media Queries y diseño responsivo</span>
+      <div class="code-bar-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+    </div>
+    <pre><span class="cm">/* ── MOBILE FIRST (recomendado) ── */</span>
+<span class="cm">/* Estilos base para móvil */</span>
+<span class="sl">.grid</span> {
+  <span class="pr">display</span>: <span class="vl">grid</span>;
+  <span class="pr">grid-template-columns</span>: <span class="un">1fr</span>;     <span class="cm">/* 1 columna móvil */</span>
+  <span class="pr">gap</span>: <span class="un">16px</span>;
+}
+
+<span class="cm">/* Tablet → 2 columnas */</span>
+<span class="at">@media</span> (<span class="pr">min-width</span>: <span class="un">600px</span>) {
+  <span class="sl">.grid</span> {
+    <span class="pr">grid-template-columns</span>: <span class="fn">repeat</span>(<span class="un">2</span>, <span class="un">1fr</span>);
+  }
+}
+
+<span class="cm">/* Desktop → 3 columnas */</span>
+<span class="at">@media</span> (<span class="pr">min-width</span>: <span class="un">1024px</span>) {
+  <span class="sl">.grid</span> {
+    <span class="pr">grid-template-columns</span>: <span class="fn">repeat</span>(<span class="un">3</span>, <span class="un">1fr</span>);
+  }
+}
+
+<span class="cm">/* Ocultar en móvil */</span>
+<span class="at">@media</span> (<span class="pr">max-width</span>: <span class="un">599px</span>) {
+  <span class="sl">.sidebar</span> { <span class="pr">display</span>: <span class="vl">none</span>; }
+}
+
+<span class="cm">/* Imagen responsiva */</span>
+<span class="sl">img</span> {
+  <span class="pr">max-width</span>:  <span class="un">100%</span>;
+  <span class="pr">height</span>:     <span class="vl">auto</span>;
+  <span class="pr">display</span>:    <span class="vl">block</span>;
+}
+
+<span class="cm">/* Breakpoints comunes */</span>
+<span class="cm">/* xs: 0–599px    → móvil pequeño */</span>
+<span class="cm">/* sm: 600–767px  → móvil grande  */</span>
+<span class="cm">/* md: 768–1023px → tablet        */</span>
+<span class="cm">/* lg: 1024–1279px→ laptop        */</span>
+<span class="cm">/* xl: 1280px+    → desktop       */</span></pre>
+  </div>
+
+  <img class="ref-img" src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=860&q=80" alt="Diseño responsivo"/>
+  <p class="img-cap">El diseño responsivo garantiza que tu sitio se vea bien en móviles, tablets y desktops</p>
+
+  <div class="note"><strong>📱 Regla de oro:</strong> Siempre incluye <code style="font-family:'Fira Code';color:#22d3ee">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> en tu HTML para que el diseño responsivo funcione en celulares.</div>
+
+  <!-- ── RUTA DE APRENDIZAJE ── -->
+  <div class="chap" style="margin-top:60px">
+    <span class="chap-num">EXTRA</span>
+    <span class="chap-title">Ruta de Aprendizaje CSS3</span>
+    <div class="chap-line"></div>
+  </div>
+  <div class="levels">
+    <div class="level-item"><span class="level-label">🟢 Sintaxis base</span><div class="level-bar-bg"><div class="level-bar-fill" style="width:100%"></div></div></div>
+    <div class="level-item"><span class="level-label">🟢 Selectores</span><div class="level-bar-bg"><div class="level-bar-fill" style="width:100%"></div></div></div>
+    <div class="level-item"><span class="level-label">🟢 Colores</span><div class="level-bar-bg"><div class="level-bar-fill" style="width:100%"></div></div></div>
+    <div class="level-item"><span class="level-label">🟢 Box Model</span><div class="level-bar-bg"><div class="level-bar-fill" style="width:95%"></div></div></div>
+    <div class="level-item"><span class="level-label">🟡 Tipografía</span><div class="level-bar-bg"><div class="level-bar-fill" style="width:75%"></div></div></div>
+    <div class="level-item"><span class="level-label">🟡 Flexbox</span><div class="level-bar-bg"><div class="level-bar-fill" style="width:70%"></div></div></div>
+    <div class="level-item"><span class="level-label">🟡 Responsivo</span><div class="level-bar-bg"><div class="level-bar-fill" style="width:65%"></div></div></div>
+    <div class="level-item"><span class="level-label">🔴 CSS Grid</span><div class="level-bar-bg"><div class="level-bar-fill" style="width:45%"></div></div></div>
+    <div class="level-item"><span class="level-label">🔴 Variables</span><div class="level-bar-bg"><div class="level-bar-fill" style="width:40%"></div></div></div>
+    <div class="level-item"><span class="level-label">🔴 Animaciones</span><div class="level-bar-bg"><div class="level-bar-fill" style="width:35%"></div></div></div>
+  </div>
+
+  <div class="note" style="margin-top:30px"><strong>🚀 Siguiente paso:</strong> Con HTML5 y CSS3 dominados, el siguiente lenguaje es <strong>JavaScript</strong>: el único lenguaje de programación que corre en el navegador y permite crear interactividad, manipular el DOM y consumir APIs.</div>
+
+</div>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div class="footer-inner">
+    <p class="footer-school">Centro de Bachillerato Tecnológico Industrial y de Servicios 144</p>
+    <p class="footer-specialty">Especialidad: Inteligencia Artificial</p>
+    <p class="footer-author">Samuel Husai Lopez Ramos</p>
+    <div class="footer-line"></div>
+    <p class="footer-author" style="margin-top:8px;opacity:.65;">Profesor: Jordy Chirino Balcazar</p>
+  </div>
+</footer>
+
+</body>
+</html>
